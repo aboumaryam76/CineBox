@@ -3,8 +3,7 @@
 </p>
 
 <h1 align="center">CineBox</h1>
-<p align="center"><b>Your personal cinema on an Enigma2 receiver</b><br>
-سينماك الشخصية على جهاز الاستقبال</p>
+<p align="center"><b>Your personal cinema on an Enigma2 receiver</b></p>
 
 CineBox turns the movies, series and music stored on your receiver's hard disk into a modern poster library with a built-in player. It fetches posters and descriptions automatically, finds subtitles for you, remembers where you stopped, and comes in ten colour themes with an English, Arabic and French interface.
 
