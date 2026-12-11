@@ -16,7 +16,7 @@ Tested on: Octagon SF8008 · OpenATV 8.1 · Python 3 · MetrixHD skin · Full HD
 - Settings backup and restore
 
 ## Install
-Download the `.ipk` from the **Releases** page, copy it to `/tmp` on the receiver, then:
+Download the `.ipk` from the `releases/` folder, copy it to `/tmp` on the receiver, then:
 ```
 opkg install --force-reinstall /tmp/enigma2-plugin-extensions-moviehdd_<version>_all.ipk
 ```

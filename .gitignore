@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 *.log
 *.ipk
+!releases/*.ipk
 dist/
 # never commit personal settings or API keys
 moviehdd.json
