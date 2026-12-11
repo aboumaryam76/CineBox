@@ -22,6 +22,8 @@ opkg install --force-reinstall /tmp/enigma2-plugin-extensions-moviehdd_<version>
 ```
 Restart the GUI completely. The splash screen shows the installed version.
 
+Or copy the `.ipk` and `install.sh` to `/tmp` and run `sh /tmp/install.sh` (installs the newest `.ipk` and restarts the GUI). `sh uninstall.sh` removes the plugin and keeps your settings.
+
 ## Build from source
 ```
 python3 tools/build_ipk.py
