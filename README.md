@@ -66,3 +66,14 @@ The package is written to `dist/`. The version is read from `VERSION` in `plugin
 - Settings, resume and watched data live outside the plugin folder and survive updates.
 - Never commit your API keys. `.gitignore` already excludes the settings and backup files.
 - For bug reports, attach `/tmp/moviehdd_error.log`.
+
+## License
+CineBox is free software, released under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)).
+You may use, study, modify and share it. Modified versions you distribute must stay under the same license.
+
+## Credits and legal
+- Posters, descriptions and ratings come from [TMDB](https://www.themoviedb.org/). *This product uses the TMDB API but is not endorsed or certified by TMDB.*
+- Subtitles come from [SubDL](https://subdl.com/) and [OpenSubtitles](https://www.opensubtitles.com/). You use your own free API keys and follow their terms.
+- The Music tab can search and stream audio through public YouTube-compatible services. You are responsible for using it in line with the terms of those services and the copyright law of your country.
+- CineBox does not include, host or link to any movies, series or music. It only plays the files you already have.
+
