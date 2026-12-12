@@ -34,13 +34,17 @@ CineBox turns the movies, series and music stored on your receiver's hard disk i
 Midnight · Black & Gold · Emerald · Crimson · Purple · Ocean · Sunset · Rose · Royal Blue · Graphite
 
 ## Install
+
+**One command from the receiver** (telnet or SSH, receiver online, repository public):
+```
+wget -q --no-check-certificate -O - https://raw.githubusercontent.com/aboumaryam76/CineBox/main/install.sh | sh
+```
+It downloads the latest package, installs it and restarts the GUI.
+
+**Manual install**
 1. Download `releases/enigma2-plugin-extensions-moviehdd_<version>_all.ipk`.
 2. Copy it to `/tmp` on the receiver (SFTP, user `root`).
-3. Install:
-   ```
-   opkg install --force-reinstall /tmp/enigma2-plugin-extensions-moviehdd_<version>_all.ipk
-   ```
-   or copy `install.sh` next to it and run `sh /tmp/install.sh`.
+3. Run `opkg install --force-reinstall /tmp/enigma2-plugin-extensions-moviehdd_<version>_all.ipk`, or copy `install.sh` next to it and run `sh /tmp/install.sh`.
 4. Restart the GUI completely. The splash screen shows the installed version.
 
 Uninstall with `sh uninstall.sh`. Your settings and data are kept.
