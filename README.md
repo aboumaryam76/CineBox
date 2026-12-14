@@ -1,15 +1,23 @@
 <p align="center">
-  <img src="plugin/logo.png" width="110" alt="CineBox logo">
+  <img src="assets/logo.png" width="200" alt="CineBox logo">
 </p>
 
 <h1 align="center">CineBox</h1>
-<p align="center"><b>Your personal cinema on an Enigma2 receiver</b></p>
+<p align="center"><b>A poster-based media library and player for Enigma2 receivers</b></p>
+<p align="center">
+  <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue">
+  <img alt="Platform: Enigma2" src="https://img.shields.io/badge/platform-Enigma2%20%2F%20OpenATV-orange">
+  <img alt="Python 3" src="https://img.shields.io/badge/python-3-green">
+</p>
 
-CineBox turns the movies, series and music stored on your receiver's hard disk into a modern poster library with a built-in player. It fetches posters and descriptions automatically, finds subtitles for you, remembers where you stopped, and comes in ten colour themes with an English, Arabic and French interface.
+CineBox is an Enigma2 plugin that scans the hard disk of your receiver and presents your movies, TV series and music as a browsable poster grid. A built-in player handles playback, subtitles and resume, so you can go from the library to the film without leaving the plugin.
 
-**بالعربية:** يحوّل CineBox الأفلام والمسلسلات والموسيقى الموجودة على القرص الصلب إلى مكتبة عصرية بملصقات، مع مشغّل مدمج، وجلب تلقائي للملصقات والوصف والترجمة، وحفظ مكان التوقف، و10 سكنات ألوان، وواجهة بالعربية والإنجليزية والفرنسية.
+- Posters, descriptions and ratings are downloaded from TMDB (needs your own free API key) and cached on the disk.
+- Series are grouped automatically from file names (`S01E02`, `1x02`, series folders).
+- Subtitles can be fetched from SubDL and OpenSubtitles (your own API keys), with the choice remembered per series.
+- The interface is available in **English, Arabic and French**, with **10 colour themes**.
 
-> Tested on **Octagon SF8008 · OpenATV 8.1 · Python 3 · Full HD · MetrixHD skin**.
+> Tested on **Octagon SF8008 - OpenATV 8.1 - Python 3 - Full HD - MetrixHD skin**. Other Enigma2 images and screen sizes are untested.
 
 ## Features
 | | |
