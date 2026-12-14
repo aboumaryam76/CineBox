@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" width="200" alt="CineBox logo">
+  <img src="assets/banner.png" width="720" alt="CineBox - Entertainment Plugin, Media Hub">
 </p>
 
 <h1 align="center">CineBox</h1>
