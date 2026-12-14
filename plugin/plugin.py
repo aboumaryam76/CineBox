@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # CineBox - HDD movie, series & music player for Enigma2 (OpenATV 8.x / Python 3)
 #
-# Copyright (C) 2026 CineBox contributors
+# Copyright (C) 2026 Realmou76 and CineBox contributors
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by

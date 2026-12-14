@@ -75,6 +75,9 @@ The package is written to `dist/`. The version is read from `VERSION` in `plugin
 - Never commit your API keys. `.gitignore` already excludes the settings and backup files.
 - For bug reports, attach `/tmp/moviehdd_error.log`.
 
+## Developer
+Developed and maintained by **Realmou76**. Issues and pull requests are welcome.
+
 ## License
 CineBox is free software, released under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)).
 You may use, study, modify and share it. Modified versions you distribute must stay under the same license.

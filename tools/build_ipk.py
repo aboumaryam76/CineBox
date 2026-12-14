@@ -28,7 +28,7 @@ def targz(entries):
 
 
 control = ("Package: enigma2-plugin-extensions-moviehdd\nVersion: %s\nArchitecture: all\n"
-           "Section: extra\nPriority: optional\nMaintainer: CineBox\n"
+           "Section: extra\nPriority: optional\nMaintainer: Realmou76\n"
            "Description: CineBox - your personal cinema: HDD movies, series and music player with "
            "poster grid, subtitles, resume and EN/AR/FR interface\n" % VERSION).encode()
 postinst = b'#!/bin/sh\necho "CineBox installed. Restart GUI to activate."\nexit 0\n'
