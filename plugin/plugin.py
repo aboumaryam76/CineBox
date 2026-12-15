@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "9.7"
+VERSION = "9.8"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -643,7 +643,7 @@ _PRO = {
            "pin_set": "Set / change PIN (empty = off)", "backup": "Backup settings",
            "restore": "Restore settings", "backup_ok": "Backup saved:\n%s",
            "restore_ok": "Settings restored. Restart the plugin.",
-           "errlog": "Save error report", "errlog_ok": "Error report saved:\n%s\nSend this file when you report a problem.", "errlog_empty": "(no errors logged)", "backup_none": "No backup file found", "rename": "Rename file",
+           "help_page": "page", "help_close": "close", "errlog": "Save error report", "errlog_ok": "Error report saved:\n%s\nSend this file when you report a problem.", "errlog_empty": "(no errors logged)", "genre_filter": "Genre filter", "genre_all": "All genres", "genre_title": "Filter by genre", "genre_none": "No genre data yet. Add a TMDB key and fetch posters first.", "genre_sync": "Reading genres %d/%d ...", "genre_active": "Genre: %s  (BACK to clear)", "res_found": "%d results for \"%s\"", "res_none": "No results for \"%s\"", "upd_check": "Check for updates", "upd_auto": "Check for updates at start", "upd_new": "A new version %s is available (installed: %s).\nDownload and install it now?", "upd_latest": "You have the latest version (%s).", "upd_fail": "Could not check for updates. Check the internet connection and that the project page is public.", "upd_dl": "Downloading the update ...", "upd_restart": "Version installed. Restart the GUI now?", "upd_err": "Update failed:\n%s", "help_full": "OPEN A TITLE\nOK: play (asks to resume if you stopped before)\nINFO or 6: details, cast, genres\n5: mark watched / unwatched\n0: delete a file\n\nTABS\n1 Movies   2 Series   3 Continue   4 Music\nYELLOW: next tab\nLEFT / RIGHT at the edge: next / previous page\nCH+ / CH-: page up / down\n\nFIND\nRED: search. It looks in movies, series and music together (title, TMDB name, artist). BACK clears it.\n7: filter by genre. The first time, genres are read from TMDB in the background.\nBLUE: change the sort order (A-Z, recent, rating, year)\n\nSUBTITLES\nGREEN or SUBT: choose or download subtitles\nIn the player: the colour keys and the menu change audio, subtitles, delay, aspect\n\nOTHER\nMENU: settings (language, theme, keys, backup, updates)\n9: this help\n\nNEED HELP?\nSettings > Tools and help > Save error report, then send the file.", "backup_none": "No backup file found", "rename": "Rename file",
            "rename_ok": "Renamed", "rename_fail": "Rename failed: %s",
            "about": "About CineBox", "about_text": "CineBox %s\nMovies, series and music from your disk.",
            "m_fav": "Favorites", "m_recent": "Recently played", "m_all": "All songs",
@@ -670,7 +670,7 @@ _PRO = {
            "pin_set": "تعيين / تغيير الرمز (فارغ = إيقاف)", "backup": "نسخ احتياطي للإعدادات",
            "restore": "استعادة الإعدادات", "backup_ok": "تم حفظ النسخة:\n%s",
            "restore_ok": "تمت الاستعادة. أعد فتح البلوجين.",
-           "errlog": "حفظ تقرير الأخطاء", "errlog_ok": "تم حفظ تقرير الأخطاء:\n%s\nأرسل هذا الملف عند الإبلاغ عن مشكلة.", "errlog_empty": "(لا توجد أخطاء مسجلة)", "backup_none": "لا توجد نسخة احتياطية", "rename": "إعادة تسمية الملف",
+           "help_page": "صفحة", "help_close": "إغلاق", "errlog": "حفظ تقرير الأخطاء", "errlog_ok": "تم حفظ تقرير الأخطاء:\n%s\nأرسل هذا الملف عند الإبلاغ عن مشكلة.", "errlog_empty": "(لا توجد أخطاء مسجلة)", "genre_filter": "تصفية حسب النوع", "genre_all": "كل الأنواع", "genre_title": "تصفية حسب النوع", "genre_none": "لا توجد بيانات أنواع بعد. أضف مفتاح TMDB وحمّل الملصقات أولاً.", "genre_sync": "قراءة الأنواع %d/%d ...", "genre_active": "النوع: %s  (BACK للإلغاء)", "res_found": "%d نتيجة عن \"%s\"", "res_none": "لا نتائج عن \"%s\"", "upd_check": "البحث عن تحديث", "upd_auto": "البحث عن تحديث عند التشغيل", "upd_new": "يوجد إصدار جديد %s (المثبت: %s).\nتحميله وتثبيته الآن؟", "upd_latest": "لديك أحدث إصدار (%s).", "upd_fail": "تعذر البحث عن تحديث. تحقق من الإنترنت ومن أن صفحة المشروع عامة.", "upd_dl": "جارٍ تحميل التحديث ...", "upd_restart": "تم تثبيت الإصدار. إعادة تشغيل الواجهة الآن؟", "upd_err": "فشل التحديث:\n%s", "help_full": "فتح عنوان\nOK: تشغيل (يسأل عن المتابعة إن توقفت سابقاً)\nINFO أو 6: التفاصيل والممثلون والأنواع\n5: وضع علامة مشاهَد / غير مشاهَد\n0: حذف ملف\n\nالتبويبات\n1 أفلام   2 مسلسلات   3 متابعة   4 موسيقى\nالأصفر: التبويب التالي\nيمين / يسار عند الحافة: الصفحة التالية / السابقة\nCH+ / CH-: صفحة للأعلى / للأسفل\n\nالبحث\nالأحمر: بحث في الأفلام والمسلسلات والموسيقى معاً (العنوان أو اسم TMDB أو المغني). BACK يلغيه.\n7: تصفية حسب النوع. في أول مرة تُقرأ الأنواع من TMDB في الخلفية.\nالأزرق: تغيير الترتيب (أبجدي، الأحدث، التقييم، السنة)\n\nالترجمة\nالأخضر أو SUBT: اختيار الترجمة أو تحميلها\nفي المشغّل: أزرار الألوان والقائمة تغيّر الصوت والترجمة والتأخير ونسبة العرض\n\nأخرى\nMENU: الإعدادات (اللغة والسكن والمفاتيح والنسخ الاحتياطي والتحديث)\n9: هذه المساعدة\n\nتحتاج مساعدة؟\nالإعدادات > أدوات ومساعدة > حفظ تقرير الأخطاء ثم أرسل الملف.", "backup_none": "لا توجد نسخة احتياطية", "rename": "إعادة تسمية الملف",
            "rename_ok": "تمت إعادة التسمية", "rename_fail": "فشلت إعادة التسمية: %s",
            "about": "حول CineBox", "about_text": "CineBox %s\nأفلام ومسلسلات وموسيقى من القرص.",
            "m_fav": "المفضلة", "m_recent": "شُغّلت مؤخراً", "m_all": "كل الأغاني",
@@ -697,7 +697,7 @@ _PRO = {
            "pin_set": "Définir / changer le code (vide = off)", "backup": "Sauvegarder les réglages",
            "restore": "Restaurer les réglages", "backup_ok": "Sauvegarde enregistrée :\n%s",
            "restore_ok": "Réglages restaurés. Rouvrez le plugin.",
-           "errlog": "Enregistrer le rapport d'erreurs", "errlog_ok": "Rapport enregistre :\n%s\nEnvoyez ce fichier pour signaler un probleme.", "errlog_empty": "(aucune erreur)", "backup_none": "Aucune sauvegarde trouvée", "rename": "Renommer le fichier",
+           "help_page": "page", "help_close": "fermer", "errlog": "Enregistrer le rapport d'erreurs", "errlog_ok": "Rapport enregistre :\n%s\nEnvoyez ce fichier pour signaler un probleme.", "errlog_empty": "(aucune erreur)", "genre_filter": "Filtre par genre", "genre_all": "Tous les genres", "genre_title": "Filtrer par genre", "genre_none": "Pas encore de genres. Ajoutez une cle TMDB et chargez les affiches.", "genre_sync": "Lecture des genres %d/%d ...", "genre_active": "Genre : %s  (BACK pour effacer)", "res_found": "%d resultats pour \"%s\"", "res_none": "Aucun resultat pour \"%s\"", "upd_check": "Rechercher une mise a jour", "upd_auto": "Rechercher une mise a jour au demarrage", "upd_new": "Une nouvelle version %s est disponible (installee : %s).\nLa telecharger et l'installer ?", "upd_latest": "Vous avez la derniere version (%s).", "upd_fail": "Impossible de verifier les mises a jour. Verifiez la connexion et que la page du projet est publique.", "upd_dl": "Telechargement de la mise a jour ...", "upd_restart": "Version installee. Redemarrer la GUI maintenant ?", "upd_err": "Echec de la mise a jour :\n%s", "help_full": "OUVRIR UN TITRE\nOK : lire (propose de reprendre)\nINFO ou 6 : details, casting, genres\n5 : marquer vu / non vu\n0 : supprimer un fichier\n\nONGLETS\n1 Films   2 Series   3 En cours   4 Musique\nJAUNE : onglet suivant\nGAUCHE / DROITE au bord : page suivante / precedente\nCH+ / CH- : page haut / bas\n\nTROUVER\nROUGE : recherche dans les films, series et musiques ensemble. BACK l'efface.\n7 : filtrer par genre (lecture des genres sur TMDB en arriere-plan la premiere fois)\nBLEU : changer le tri (A-Z, recent, note, annee)\n\nSOUS-TITRES\nVERT ou SUBT : choisir ou telecharger des sous-titres\n\nAUTRE\nMENU : reglages (langue, theme, cles, sauvegarde, mises a jour)\n9 : cette aide\n\nBESOIN D'AIDE ?\nReglages > Outils et aide > Enregistrer le rapport d'erreurs, puis envoyez le fichier.", "backup_none": "Aucune sauvegarde trouvée", "rename": "Renommer le fichier",
            "rename_ok": "Renommé", "rename_fail": "Échec du renommage : %s",
            "about": "À propos de CineBox", "about_text": "CineBox %s\nFilms, séries et musique de votre disque.",
            "m_fav": "Favoris", "m_recent": "Écoutés récemment", "m_all": "Tous les titres",
@@ -797,7 +797,7 @@ DEFAULT_CFG = {
     "os_pass": "", "sub_langs": "ar,en", "lang": "en", "sort": "az",
     "auto_posters": "1", "theme": "midnight",
     "sub_size": "34", "sub_color": "ffffff", "sub_bottom": "700",
-    "sub_font": "Regular", "meta_lang": "ar", "pin": "", "splash": "1", "btn_style": "auto",
+    "sub_font": "Regular", "meta_lang": "ar", "pin": "", "splash": "1", "btn_style": "auto", "auto_update": "1",
 }
 TEXT_FIELDS = ("tmdb_key", "subdl_key", "os_key", "os_user", "os_pass",
                "sub_langs", "sub_size", "sub_color", "sub_bottom", "sub_font")
@@ -1438,6 +1438,117 @@ def itemSubText(item, meta, resume, watched=None):
     return ("\u2713 " + txt) if isWatched(item, watched) else txt
 
 
+# ------------------------------------------------ genres, search, updates
+GENRES = {
+    28: ("Action", "أكشن", "Action"), 12: ("Adventure", "مغامرة", "Aventure"),
+    16: ("Animation", "رسوم متحركة", "Animation"), 35: ("Comedy", "كوميديا", "Comédie"),
+    80: ("Crime", "جريمة", "Crime"), 99: ("Documentary", "وثائقي", "Documentaire"),
+    18: ("Drama", "دراما", "Drame"), 10751: ("Family", "عائلي", "Famille"),
+    14: ("Fantasy", "فانتازيا", "Fantastique"), 36: ("History", "تاريخ", "Histoire"),
+    27: ("Horror", "رعب", "Horreur"), 10402: ("Music", "موسيقى", "Musique"),
+    9648: ("Mystery", "غموض", "Mystère"), 10749: ("Romance", "رومانسي", "Romance"),
+    878: ("Science Fiction", "خيال علمي", "Science-fiction"),
+    10770: ("TV Movie", "فيلم تلفزيوني", "Téléfilm"), 53: ("Thriller", "إثارة", "Thriller"),
+    10752: ("War", "حرب", "Guerre"), 37: ("Western", "غربي", "Western"),
+    10759: ("Action & Adventure", "أكشن ومغامرة", "Action et aventure"),
+    10762: ("Kids", "أطفال", "Enfants"), 10763: ("News", "أخبار", "Actualités"),
+    10764: ("Reality", "واقعي", "Réalité"),
+    10765: ("Sci-Fi & Fantasy", "خيال علمي وفانتازيا", "SF et fantastique"),
+    10766: ("Soap", "دراما يومية", "Feuilleton"), 10767: ("Talk", "حواري", "Talk-show"),
+    10768: ("War & Politics", "حرب وسياسة", "Guerre et politique"),
+}
+
+
+def genreName(gid):
+    names = GENRES.get(gid)
+    if not names:
+        return str(gid)
+    i = {"en": 0, "ar": 1, "fr": 2}.get(_lang[0], 0)
+    return names[i]
+
+
+def itemGenres(it, meta):
+    return list((meta.get(it["key"]) or {}).get("genre_ids") or [])
+
+
+def matchQuery(it, q, meta):
+    """Title (file name or TMDB name) or artist contains the text."""
+    q = q.lower()
+    m = meta.get(it["key"]) or {}
+    return (q in it["title"].lower() or q in str(m.get("name") or "").lower()
+            or q in str(it.get("artist") or "").lower())
+
+
+def genreCounts(items, meta):
+    """{genre id: number of titles} for movies and series."""
+    out = {}
+    for it in items:
+        if it.get("kind") not in ("movie", "series"):
+            continue
+        for g in itemGenres(it, meta):
+            out[g] = out.get(g, 0) + 1
+    return out
+
+
+def tmdbGenreIds(key, kind, mid):
+    """Genre ids of one title (worker thread)."""
+    ep = "tv" if kind == "series" else "movie"
+    d = json.loads(httpGet("https://api.themoviedb.org/3/%s/%s?api_key=%s&language=en-US"
+                           % (ep, mid, key), timeout=15).decode("utf-8"))
+    return [g.get("id") for g in d.get("genres", []) if g.get("id")]
+
+
+UPDATE_BASE = "https://raw.githubusercontent.com/aboumaryam76/CineBox/main"
+
+
+def versionKey(v):
+    return tuple(int(x) for x in re.findall(r"\d+", str(v)))
+
+
+def parseLatest(text):
+    """releases/latest.txt: line 1 = package file name, line 2 (optional) = sha256."""
+    lines = [l.strip() for l in str(text).splitlines() if l.strip()]
+    if not lines:
+        return None
+    m = re.match(r"^enigma2-plugin-extensions-cinebox_([0-9][0-9.]*)_all\.ipk$", lines[0])
+    if not m:
+        return None
+    sha = lines[1].lower() if len(lines) > 1 and re.match(r"^[0-9a-fA-F]{64}$", lines[1]) else ""
+    return {"name": lines[0], "version": m.group(1), "sha256": sha}
+
+
+def fetchLatest(base=None):
+    raw = httpGet((base or UPDATE_BASE) + "/releases/latest.txt", timeout=12, lax=True)
+    info = parseLatest(raw.decode("utf-8", "replace"))
+    if not info:
+        raise ValueError("bad latest.txt")
+    return info
+
+
+def updateAvailable(info):
+    return versionKey(info["version"]) > versionKey(VERSION)
+
+
+def downloadUpdate(info, base=None, dest="/tmp"):
+    data = httpGet((base or UPDATE_BASE) + "/releases/" + info["name"], timeout=180, lax=True)
+    if not data.startswith(b"!<arch>"):
+        raise ValueError("not a package")
+    if info.get("sha256") and hashlib.sha256(data).hexdigest() != info["sha256"]:
+        raise ValueError("checksum mismatch")
+    path = os.path.join(dest, info["name"])
+    with open(path, "wb") as f:
+        f.write(data)
+    return path
+
+
+def installPackage(path):
+    import subprocess
+    r = subprocess.run(["opkg", "install", "--force-reinstall", path],
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                       universal_newlines=True, timeout=300)
+    return r.returncode, (r.stdout or "")[-400:]
+
+
 def sortItems(items, mode, meta):
     def year(it):
         m = meta.get(it["key"]) or {}
@@ -1550,6 +1661,7 @@ def tmdbItem(key, item, lang, cdir):
         "overview": found.get("overview") or "",
         "name": found.get("name" if series else "title") or "",
         "id": found.get("id") or 0,
+        "genre_ids": [g for g in (found.get("genre_ids") or []) if g],
         "poster": "",
         "ovv": 2,
         "lang": lang,
@@ -4980,6 +5092,71 @@ class MusicScreen(Screen):
 
 
 @protect
+class HelpScreen(Screen):
+    skin = """
+    <screen name="CineBoxHelp" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#0a0d16">
+        @BGPIX@
+        <widget name="logo" position="20,10" size="52,52" alphatest="blend" scale="1" />
+        <widget name="head" position="84,12" size="900,46" font="Regular;32" foregroundColor="#ffffff" backgroundColor="#0a0d16" transparent="1" />
+        <eLabel position="52,84" size="1176,556" backgroundColor="#151b2b" zPosition="-1" />
+        <widget name="text" position="76,96" size="1128,532" font="Regular;23" foregroundColor="#dde3f2" backgroundColor="#151b2b" transparent="1" />
+        <widget name="page" position="900,650" size="328,28" font="Regular;20" halign="right" foregroundColor="#98a3bf" backgroundColor="#0a0d16" transparent="1" />
+        <widget name="hint" position="52,650" size="840,28" font="Regular;20" foregroundColor="#98a3bf" backgroundColor="#0a0d16" transparent="1" />
+    </screen>"""
+    LINES_PER_PAGE = 17
+
+    def __init__(self, session):
+        self.skin = themed(type(self).skin)
+        Screen.__init__(self, session)
+        self.pages = helpPages(tr("help_full"), self.LINES_PER_PAGE)
+        self.n = 0
+        self["logo"] = Pixmap()
+        for n in ("head", "text", "page", "hint"):
+            self[n] = Label("")
+        self["actions"] = ActionMap(
+            ["OkCancelActions", "DirectionActions"],
+            {"cancel": self.close, "ok": self.close,
+             "down": self.next, "right": self.next, "up": self.prev, "left": self.prev}, -1)
+        self.onLayoutFinish.append(self.start)
+
+    def start(self):
+        try:
+            self["logo"].instance.setPixmapFromFile(LOGO)
+        except Exception:
+            pass
+        self["head"].setText("CineBox - %s" % tr("help"))
+        self.show_()
+
+    def show_(self):
+        self["text"].setText(self.pages[self.n])
+        self["page"].setText("%d / %d" % (self.n + 1, len(self.pages)))
+        self["hint"].setText("UP / DOWN: %s     OK / BACK: %s" % (tr("help_page"), tr("help_close")))
+
+    def next(self):
+        self.n = (self.n + 1) % len(self.pages)
+        self.show_()
+
+    def prev(self):
+        self.n = (self.n - 1) % len(self.pages)
+        self.show_()
+
+
+def helpPages(text, per):
+    """Split the help text into pages of at most `per` lines, at blank lines when possible."""
+    pages, cur = [], []
+    for block in str(text).split("\n\n"):
+        lines = block.split("\n")
+        if cur and len(cur) + len(lines) + 1 > per:
+            pages.append("\n".join(cur))
+            cur = []
+        if cur:
+            cur.append("")
+        cur.extend(lines)
+    if cur:
+        pages.append("\n".join(cur))
+    return pages or [""]
+
+
 class CineBoxScreen(Screen):
     skin = buildMainSkin()
 
@@ -5003,6 +5180,8 @@ class CineBoxScreen(Screen):
         self.tab = "movies"
         self.query = ""
         self.view = []
+        self.genre = None
+        self.gqueue, self.gbusy, self.gtotal, self.gopen, self.gfail = [], False, 0, False, 0
         self.idx = 0
         self.scanning = False
         self.queue = []
@@ -5061,6 +5240,7 @@ class CineBoxScreen(Screen):
                 "4": lambda: self.setTab("music"),
                 "5": self.toggleWatched, "6": self.details,
                 "0": self.deleteSelected,
+                "7": self.genreKey, "9": self.helpKey,
                 "left": self.left, "right": self.right,
                 "up": self.up, "down": self.down,
                 "nextBouquet": self.pageNext, "prevBouquet": self.pagePrev,
@@ -5133,6 +5313,7 @@ class CineBoxScreen(Screen):
         self._step(self.applyLang)
         self._step(self.rescan)
         self._step(self.checkCfg)
+        self._step(self.autoUpdate)
 
     def checkCfg(self):
         state, msg = cfgState()
@@ -5271,10 +5452,14 @@ class CineBoxScreen(Screen):
         return self.movies if self.tab == "movies" else self.series
 
     def rebuildView(self, keepKey=None):
-        items = self.currentItems()
-        if self.query:
-            q = self.query.lower()
-            items = [i for i in items if q in i["title"].lower()]
+        if self.query:                  # one search box for movies, series and music
+            q = self.query
+            pool = list(self.movies) + list(self.series) + list(self.songs)
+            items = [i for i in pool if matchQuery(i, q, self.meta)]
+        else:
+            items = self.currentItems()
+        if self.genre:
+            items = [i for i in items if self.genre in itemGenres(i, self.meta)]
         self.view = sortItems(items, self.cfg.get("sort", "az"), self.meta)
         self.idx = 0
         if keepKey:
@@ -5283,7 +5468,12 @@ class CineBoxScreen(Screen):
                     self.idx = n
                     break
         self.drawPage()
-        if self.tab == "cont" and not self.view and not self.query:
+        if self.query:
+            self["status"].setText((tr("res_found") if self.view else tr("res_none"))
+                                   % ((len(self.view), self.query) if self.view else (self.query,)))
+        elif self.genre:
+            self["status"].setText(tr("genre_active") % genreName(self.genre))
+        elif self.tab == "cont" and not self.view:
             self["status"].setText(tr("none_cont"))
 
     # ----------------------------------------------------------------- draw
@@ -5578,6 +5768,9 @@ class CineBoxScreen(Screen):
             self.query = ""
             self.updateSearchBox()
             self.rebuildView()
+        elif self.genre:
+            self.genre = None
+            self.rebuildView()
         else:
             self.close()
 
@@ -5773,6 +5966,142 @@ class CineBoxScreen(Screen):
         self.queue.insert(0, it)
         self.pumpQueue()
 
+    # ----------------------------------------------------------------- genres
+    def genreKey(self):
+        key = str(loadCfg().get("tmdb_key", "")).strip()
+        pool = [i for i in (list(self.movies) + list(self.series))]
+        missing = [i for i in pool if (self.meta.get(i["key"]) or {}).get("id")
+                   and "genre_ids" not in self.meta[i["key"]]]
+        if missing and key and not self.gbusy:
+            self.gqueue, self.gtotal, self.gopen, self.gfail = missing, len(missing), True, 0
+            self.pumpGenres()
+            return
+        self.showGenres()
+
+    def pumpGenres(self):
+        key = str(loadCfg().get("tmdb_key", "")).strip()
+        if self.gbusy:
+            return
+        if not self.gqueue:
+            saveJson(os.path.join(self.cdir, "meta.json"), self.meta)
+            if self.gopen:
+                self.gopen = False
+                self.showGenres()
+            return
+        it = self.gqueue.pop(0)
+        self.gbusy = True
+        self["status"].setText(tr("genre_sync") % (self.gtotal - len(self.gqueue), self.gtotal))
+        mid = self.meta[it["key"]].get("id")
+        d = threads.deferToThread(tmdbGenreIds, key, it["kind"], mid)
+        d.addCallback(lambda ids, k=it["key"]: self.gotGenres(k, ids))
+        d.addErrback(self.genreFail)
+
+    def gotGenres(self, key, ids):
+        self.gbusy = False
+        self.gfail = 0
+        if key in self.meta:
+            self.meta[key]["genre_ids"] = ids
+        if (self.gtotal - len(self.gqueue)) % 15 == 0:
+            saveJson(os.path.join(self.cdir, "meta.json"), self.meta)
+        self.pumpGenres()
+
+    def genreFail(self, failure):
+        self.gbusy = False
+        self.gfail += 1
+        if self.gfail >= 3:
+            self.gqueue = []
+            self.gopen = False
+            saveJson(os.path.join(self.cdir, "meta.json"), self.meta)
+            self["status"].setText(tr("net_err"))
+        else:
+            self.pumpGenres()
+
+    def showGenres(self):
+        pool = list(self.movies) + list(self.series)
+        if self.tab == "movies":
+            pool = list(self.movies)
+        elif self.tab == "series":
+            pool = list(self.series)
+        counts = genreCounts(pool, self.meta)
+        if not counts:
+            self.session.open(MessageBox, tr("genre_none"), MessageBox.TYPE_INFO, timeout=8)
+            return
+        entries = [(tr("genre_all"), None)] + [
+            ("%s  (%d)" % (genreName(g), n), g)
+            for g, n in sorted(counts.items(), key=lambda kv: genreName(kv[0]).lower())]
+        self.session.openWithCallback(self.genrePicked, ChoiceBox,
+                                      title=tr("genre_title"), list=entries)
+
+    def genrePicked(self, choice=None):
+        if choice is None:
+            return
+        self.genre = choice[1]
+        self.rebuildView()
+
+    # ----------------------------------------------------------------- updates
+    def updFile(self):
+        return os.path.join(self.cdir, "update.json")
+
+    def autoUpdate(self):
+        if str(loadCfg().get("auto_update", "1")) != "1":
+            return
+        st = loadJson(self.updFile())
+        if time.time() - float(st.get("ts", 0) or 0) < 86400:
+            return
+        self.checkUpdate(manual=False)
+
+    def checkUpdate(self, manual=True):
+        d = threads.deferToThread(fetchLatest)
+        d.addCallback(lambda info: self.gotLatest(info, manual))
+        d.addErrback(lambda f: self.latestFail(f, manual))
+
+    def latestFail(self, failure, manual):
+        if manual:
+            self.session.open(MessageBox, tr("upd_fail"), MessageBox.TYPE_INFO, timeout=10)
+
+    def gotLatest(self, info, manual):
+        st = loadJson(self.updFile())
+        st["ts"] = time.time()
+        saveJson(self.updFile(), st)
+        if updateAvailable(info) and (manual or info["version"] != st.get("skip")):
+            self.session.openWithCallback(
+                lambda ok, i=info: self.startUpdate(i) if ok else self.skipUpdate(i),
+                MessageBox, tr("upd_new") % (info["version"], VERSION), MessageBox.TYPE_YESNO)
+        elif manual:
+            self.session.open(MessageBox, tr("upd_latest") % VERSION, MessageBox.TYPE_INFO, timeout=6)
+
+    def skipUpdate(self, info):
+        st = loadJson(self.updFile())
+        st["skip"] = info["version"]
+        saveJson(self.updFile(), st)
+
+    def startUpdate(self, info):
+        self["status"].setText(tr("upd_dl"))
+        d = threads.deferToThread(self.doUpdate, info)
+        d.addCallback(self.updateDone)
+        d.addErrback(lambda f: self.session.open(MessageBox, tr("upd_err") % str(f.getErrorMessage())[:200],
+                                                 MessageBox.TYPE_ERROR))
+
+    def doUpdate(self, info):
+        return installPackage(downloadUpdate(info))
+
+    def updateDone(self, res):
+        code, out = res
+        if code == 0:
+            self.session.openWithCallback(self.restartGui, MessageBox, tr("upd_restart"),
+                                          MessageBox.TYPE_YESNO)
+        else:
+            self.session.open(MessageBox, tr("upd_err") % out[-200:], MessageBox.TYPE_ERROR)
+
+    def restartGui(self, ok=False):
+        if ok:
+            from Screens.Standby import TryQuitMainloop
+            self.session.open(TryQuitMainloop, 3)
+
+    # -------------------------------------------------------------------- help
+    def helpKey(self):
+        self.session.open(HelpScreen)
+
     # -------------------------------------------------------------- settings
     def settings(self):
         self.settSection = None
@@ -5829,7 +6158,9 @@ class CineBoxScreen(Screen):
             items = [(tr("mark_watched"), "_watched"),
                      (tr("del_item"), "_delete"),
                      (tr("rename"), "_rename"),
-                     (tr("rescan"), "_rescan")]
+                     (tr("rescan"), "_rescan"),
+                     ("%s:  %s" % (tr("upd_auto"), tr("on") if str(c.get("auto_update", "1")) == "1"
+                                   else tr("off")), "auto_update")]
         elif section == "display":
             items = [("%s:  %s" % (tr("language"), dict(LANGS).get(c.get("lang", "en"))),
                       "lang"),
@@ -5862,7 +6193,8 @@ class CineBoxScreen(Screen):
                      (tr("backup"), "_backup"),
                      (tr("restore"), "_restore")]
         elif section == "tools":
-            items = [(tr("diagnostics"), "_diag"),
+            items = [(tr("upd_check"), "_update"),
+                     (tr("diagnostics"), "_diag"),
                      (tr("errlog"), "_errlog"),
                      (tr("help"), "_help"),
                      (tr("about"), "_about")]
@@ -5916,6 +6248,12 @@ class CineBoxScreen(Screen):
             self.cfg = updateCfg(btn_style=nxt)
             self.session.open(MessageBox, tr("btn_restart"), MessageBox.TYPE_INFO, timeout=4)
             self.settingsMenu()
+        elif key == "auto_update":
+            cur = str(loadCfg().get("auto_update", "1")) == "1"
+            self.cfg = updateCfg(auto_update="0" if cur else "1")
+            self.settingsMenu()
+        elif key == "_update":
+            self.checkUpdate(manual=True)
         elif key == "splash":
             cur = str(loadCfg().get("splash", "1")) == "1"
             self.cfg = updateCfg(splash="0" if cur else "1")
@@ -5931,8 +6269,7 @@ class CineBoxScreen(Screen):
         elif key == "_rescan":
             self.rescan()
         elif key == "_help":
-            self.session.open(MessageBox, tr("help_text"),
-                              MessageBox.TYPE_INFO)
+            self.session.open(HelpScreen)
         elif key == "_about":
             self.session.open(MessageBox, tr("about_text") % VERSION, MessageBox.TYPE_INFO)
         elif key == "_errlog":

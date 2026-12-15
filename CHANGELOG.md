@@ -1,5 +1,11 @@
 # Changelog
 
+## 9.8
+- Unified search: the red key searches movies, series and music together (file title, TMDB name, artist).
+- Genre filter (key 7) using TMDB genres, read in the background the first time. BACK clears it.
+- Update check against GitHub once a day, with a confirmation before download and install (Settings: general / tools). The package checksum is verified.
+- Built-in help screen (key 9, also in Tools and help) in English, Arabic and French.
+
 ## 9.7
 - Internal name changed from `moviehdd` to `cinebox`: package `enigma2-plugin-extensions-cinebox`, folder `Extensions/CineBox`, settings `/etc/enigma2/cinebox.json`. Your settings, resume points, watched marks, music lists and cache are migrated automatically on first start (old files are kept as a backup). The old package is replaced on install.
 - New: Settings, Tools and help, **Save error report**: writes `CineBox_error_report.txt` (version, system, safe settings, recent errors, keys removed) to the hard disk.

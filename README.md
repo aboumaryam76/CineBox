@@ -29,6 +29,9 @@ CineBox is an Enigma2 plugin that scans the hard disk of your receiver and prese
 | **Resume** | Remembers the position of every file, marks watched titles automatically |
 | **Music** | Music tab with favourites, playlists, repeat and shuffle |
 | **Safety** | Parental PIN, sleep timer, settings backup and restore |
+| **Search & filter** | One search box for movies, series and music together; genre filter (key 7) |
+| **Updates** | Checks GitHub once a day and offers to install a new version (can be switched off) |
+| **Help** | Built-in help screen (key 9) in English, Arabic and French |
 | **Look** | 10 themes, intro splash screen, round colour buttons |
 
 ## Screenshots
@@ -60,7 +63,7 @@ Uninstall with `sh uninstall.sh`. Your settings and data are kept.
 ## First steps
 - Open **Menu → Plugins → CineBox**.
 - Press **MENU** inside the plugin for settings: language, theme, subtitles, TMDB key, PIN, backup.
-- Colour keys on the main screen: **red** search, **green** subtitles, **yellow** series, **blue** sort.
+- Colour keys on the main screen: **red** search, **green** subtitles, **yellow** next tab, **blue** sort. **7** genre filter, **9** help.
 - For posters, get a free API key from [themoviedb.org](https://www.themoviedb.org/) and enter it in **Settings → Posters and TMDB**. Subtitle keys (SubDL, OpenSubtitles) are optional.
 
 ## Build from source
