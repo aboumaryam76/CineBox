@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Build the Enigma2 .ipk from ../plugin.  Usage: python3 tools/build_ipk.py
-Output: dist/enigma2-plugin-extensions-moviehdd_<version>_all.ipk"""
+Output: dist/enigma2-plugin-extensions-cinebox_<version>_all.ipk"""
 import io, os, re, tarfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "plugin")
 VERSION = re.search(r'^VERSION\s*=\s*"([^"]+)"', open(os.path.join(SRC, "plugin.py"), encoding="utf-8").read(), re.M).group(1)
 os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
-OUT = os.path.join(ROOT, "dist", "enigma2-plugin-extensions-moviehdd_%s_all.ipk" % VERSION)
-DEST = "usr/lib/enigma2/python/Plugins/Extensions/MovieHDD"
+OUT = os.path.join(ROOT, "dist", "enigma2-plugin-extensions-cinebox_%s_all.ipk" % VERSION)
+DEST = "usr/lib/enigma2/python/Plugins/Extensions/CineBox"
 NOW = int(time.time())
 
 
@@ -27,11 +27,16 @@ def targz(entries):
     return bio.getvalue()
 
 
-control = ("Package: enigma2-plugin-extensions-moviehdd\nVersion: %s\nArchitecture: all\n"
+control = ("Package: enigma2-plugin-extensions-cinebox\nVersion: %s\nArchitecture: all\n"
+           "Replaces: enigma2-plugin-extensions-moviehdd\nConflicts: enigma2-plugin-extensions-moviehdd\n"
+           "Provides: enigma2-plugin-extensions-moviehdd\n"
            "Section: extra\nPriority: optional\nMaintainer: Realmou76\n"
            "Description: CineBox - your personal cinema: HDD movies, series and music player with "
            "poster grid, subtitles, resume and EN/AR/FR interface\n" % VERSION).encode()
-postinst = b'#!/bin/sh\necho "CineBox installed. Restart GUI to activate."\nexit 0\n'
+postinst = (b'#!/bin/sh\n'
+            b'# leftover files of the old package name (settings and data are kept)\n'
+            b'rm -rf /usr/lib/enigma2/python/Plugins/Extensions/MovieHDD\n'
+            b'echo "CineBox installed. Restart GUI to activate."\nexit 0\n')
 ctrl = targz([("dir", ".", None, 0), ("file", "./control", control, 0o644),
               ("file", "./postinst", postinst, 0o755)])
 

@@ -50,9 +50,9 @@ wget -q --no-check-certificate -O - https://raw.githubusercontent.com/aboumaryam
 It downloads the latest package, installs it and restarts the GUI.
 
 **Manual install**
-1. Download `releases/enigma2-plugin-extensions-moviehdd_<version>_all.ipk`.
+1. Download `releases/enigma2-plugin-extensions-cinebox_<version>_all.ipk`.
 2. Copy it to `/tmp` on the receiver (SFTP, user `root`).
-3. Run `opkg install --force-reinstall /tmp/enigma2-plugin-extensions-moviehdd_<version>_all.ipk`, or copy `install.sh` next to it and run `sh /tmp/install.sh`.
+3. Run `opkg install --force-reinstall /tmp/enigma2-plugin-extensions-cinebox_<version>_all.ipk`, or copy `install.sh` next to it and run `sh /tmp/install.sh`.
 4. Restart the GUI completely. The splash screen shows the installed version.
 
 Uninstall with `sh uninstall.sh`. Your settings and data are kept.
@@ -70,10 +70,10 @@ python3 tools/build_ipk.py
 The package is written to `dist/`. The version is read from `VERSION` in `plugin/plugin.py`.
 
 ## Notes
-- Internal names (`moviehdd`, `/etc/enigma2/moviehdd.json`) are kept on purpose, so updates never reset your settings.
+- Settings are stored in `/etc/enigma2/cinebox.json`. Upgrading from the old `moviehdd` package copies your settings and data to the new names automatically; the old files are left untouched as a backup.
 - Settings, resume and watched data live outside the plugin folder and survive updates.
 - Never commit your API keys. `.gitignore` already excludes the settings and backup files.
-- For bug reports, attach `/tmp/moviehdd_error.log`.
+- For bug reports, open **Settings → Tools and help → Save error report** and attach the file it creates (`CineBox_error_report.txt` on the hard disk). API keys are removed from it.
 
 ## Developer
 Developed and maintained by **Realmou76**. Issues and pull requests are welcome.

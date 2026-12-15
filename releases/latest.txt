@@ -1,1 +1,1 @@
-enigma2-plugin-extensions-moviehdd_9.6_all.ipk
+enigma2-plugin-extensions-cinebox_9.7_all.ipk

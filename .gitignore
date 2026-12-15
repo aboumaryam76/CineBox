@@ -5,6 +5,9 @@ __pycache__/
 !releases/*.ipk
 dist/
 # never commit personal settings or API keys
+cinebox.json
 moviehdd.json
 CineBox_backup.json
 .moviehdd*
+.cinebox*
+CineBox_error_report.txt

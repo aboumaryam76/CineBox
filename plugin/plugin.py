@@ -82,11 +82,11 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "9.6"
+VERSION = "9.7"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
-RAISE = bool(os.environ.get("MOVIEHDD_RAISE"))   # used by tests only
+RAISE = bool(os.environ.get("CINEBOX_RAISE"))   # used by tests only
 
 
 # ------------------------------------------------- InfoBar class discovery
@@ -148,7 +148,7 @@ _lastErr = [0.0]
 
 def logError_text(msg):
     try:
-        with open("/tmp/moviehdd_error.log", "a", encoding="utf-8") as f:
+        with open("/tmp/cinebox_error.log", "a", encoding="utf-8") as f:
             f.write("--- %s ---\n%s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), msg))
     except Exception:
         pass
@@ -156,7 +156,7 @@ def logError_text(msg):
 
 def logError():
     try:
-        with open("/tmp/moviehdd_error.log", "a", encoding="utf-8") as f:
+        with open("/tmp/cinebox_error.log", "a", encoding="utf-8") as f:
             f.write("--- %s ---\n" % time.strftime("%Y-%m-%d %H:%M:%S"))
             f.write(traceback.format_exc())
     except Exception:
@@ -177,7 +177,7 @@ def _guard(fn):
                 try:
                     last = traceback.format_exc().strip().splitlines()[-1]
                     self.session.open(
-                        MessageBox, "MovieHDD error:\n%s\n(/tmp/moviehdd_error.log)"
+                        MessageBox, "CineBox error:\n%s\n(/tmp/cinebox_error.log)"
                         % last, MessageBox.TYPE_ERROR, timeout=8)
                 except Exception:
                     pass
@@ -643,7 +643,7 @@ _PRO = {
            "pin_set": "Set / change PIN (empty = off)", "backup": "Backup settings",
            "restore": "Restore settings", "backup_ok": "Backup saved:\n%s",
            "restore_ok": "Settings restored. Restart the plugin.",
-           "backup_none": "No backup file found", "rename": "Rename file",
+           "errlog": "Save error report", "errlog_ok": "Error report saved:\n%s\nSend this file when you report a problem.", "errlog_empty": "(no errors logged)", "backup_none": "No backup file found", "rename": "Rename file",
            "rename_ok": "Renamed", "rename_fail": "Rename failed: %s",
            "about": "About CineBox", "about_text": "CineBox %s\nMovies, series and music from your disk.",
            "m_fav": "Favorites", "m_recent": "Recently played", "m_all": "All songs",
@@ -670,7 +670,7 @@ _PRO = {
            "pin_set": "تعيين / تغيير الرمز (فارغ = إيقاف)", "backup": "نسخ احتياطي للإعدادات",
            "restore": "استعادة الإعدادات", "backup_ok": "تم حفظ النسخة:\n%s",
            "restore_ok": "تمت الاستعادة. أعد فتح البلوجين.",
-           "backup_none": "لا توجد نسخة احتياطية", "rename": "إعادة تسمية الملف",
+           "errlog": "حفظ تقرير الأخطاء", "errlog_ok": "تم حفظ تقرير الأخطاء:\n%s\nأرسل هذا الملف عند الإبلاغ عن مشكلة.", "errlog_empty": "(لا توجد أخطاء مسجلة)", "backup_none": "لا توجد نسخة احتياطية", "rename": "إعادة تسمية الملف",
            "rename_ok": "تمت إعادة التسمية", "rename_fail": "فشلت إعادة التسمية: %s",
            "about": "حول CineBox", "about_text": "CineBox %s\nأفلام ومسلسلات وموسيقى من القرص.",
            "m_fav": "المفضلة", "m_recent": "شُغّلت مؤخراً", "m_all": "كل الأغاني",
@@ -697,7 +697,7 @@ _PRO = {
            "pin_set": "Définir / changer le code (vide = off)", "backup": "Sauvegarder les réglages",
            "restore": "Restaurer les réglages", "backup_ok": "Sauvegarde enregistrée :\n%s",
            "restore_ok": "Réglages restaurés. Rouvrez le plugin.",
-           "backup_none": "Aucune sauvegarde trouvée", "rename": "Renommer le fichier",
+           "errlog": "Enregistrer le rapport d'erreurs", "errlog_ok": "Rapport enregistre :\n%s\nEnvoyez ce fichier pour signaler un probleme.", "errlog_empty": "(aucune erreur)", "backup_none": "Aucune sauvegarde trouvée", "rename": "Renommer le fichier",
            "rename_ok": "Renommé", "rename_fail": "Échec du renommage : %s",
            "about": "À propos de CineBox", "about_text": "CineBox %s\nFilms, séries et musique de votre disque.",
            "m_fav": "Favoris", "m_recent": "Écoutés récemment", "m_all": "Tous les titres",
@@ -748,12 +748,49 @@ SUB_EXT = (".srt", ".ass", ".ssa", ".sub")
 SKIP_DIRS = ("lost+found", "timeshift", "trashcan")
 SERIES_DIRS = ("series", "tv", "tvshows", "tv shows", "shows", "مسلسلات")
 
-CFG_FILE = "/etc/enigma2/moviehdd.json"
-RESUME_FILE = "/media/hdd/.moviehdd_resume.json"
-LEN_FILE = "/media/hdd/.moviehdd_lengths.json"
-DELAY_FILE = "/media/hdd/.moviehdd_subdelay.json"
-WATCHED_FILE = "/media/hdd/.moviehdd_watched.json"
-UA = "MovieHDD v%s" % VERSION
+CFG_FILE = "/etc/enigma2/cinebox.json"
+RESUME_FILE = "/media/hdd/.cinebox_resume.json"
+LEN_FILE = "/media/hdd/.cinebox_lengths.json"
+DELAY_FILE = "/media/hdd/.cinebox_subdelay.json"
+WATCHED_FILE = "/media/hdd/.cinebox_watched.json"
+UA = "CineBox v%s" % VERSION
+
+
+# --- one-time migration from the old internal name (moviehdd) -----------------
+LEGACY_FILES = (
+    ("/etc/enigma2/moviehdd.json", "/etc/enigma2/cinebox.json"),
+    ("/etc/enigma2/moviehdd.conf", "/etc/enigma2/cinebox.conf"),
+    ("/media/hdd/.moviehdd_resume.json", "/media/hdd/.cinebox_resume.json"),
+    ("/media/hdd/.moviehdd_lengths.json", "/media/hdd/.cinebox_lengths.json"),
+    ("/media/hdd/.moviehdd_subdelay.json", "/media/hdd/.cinebox_subdelay.json"),
+    ("/media/hdd/.moviehdd_watched.json", "/media/hdd/.cinebox_watched.json"),
+    ("/media/hdd/.moviehdd_music.json", "/media/hdd/.cinebox_music.json"),
+    ("/media/hdd/.moviehdd_subpref.json", "/media/hdd/.cinebox_subpref.json"),
+)
+LEGACY_DIRS = (("/media/hdd/.moviehdd", "/media/hdd/.cinebox"),)
+
+
+def migrateLegacy():
+    """Copy the user's old settings and data to the new file names (once).
+    Old files are left in place as a backup; nothing is ever overwritten."""
+    for old, new in LEGACY_FILES:
+        try:
+            if os.path.isfile(old) and not os.path.exists(new):
+                import shutil
+                shutil.copy2(old, new)
+                logError_text("migrate: copied %s -> %s" % (old, new))
+        except Exception:
+            logError()
+    for old, new in LEGACY_DIRS:
+        try:
+            if os.path.isdir(old) and not os.path.exists(new):
+                os.rename(old, new)
+                logError_text("migrate: moved %s -> %s" % (old, new))
+        except Exception:
+            logError()
+
+
+migrateLegacy()
 
 DEFAULT_CFG = {
     "tmdb_key": "", "subdl_key": "", "os_key": "", "os_user": "",
@@ -806,7 +843,7 @@ def saveJson(path, data, private=False):
         pass
 
 
-CONF_FILE = "/etc/enigma2/moviehdd.conf"   # optional: simple key=value lines
+CONF_FILE = "/etc/enigma2/cinebox.conf"   # optional: simple key=value lines
 
 
 def cfgState():
@@ -914,7 +951,7 @@ def setResume(path, sec):
     saveJson(RESUME_FILE, d)
 
 
-MUSIC_FILE = "/media/hdd/.moviehdd_music.json"
+MUSIC_FILE = "/media/hdd/.cinebox_music.json"
 RECENT_MAX = 50
 
 
@@ -1068,6 +1105,51 @@ def fmtTime(sec):
 BACKUP_FILE = "/media/hdd/CineBox_backup.json"
 
 
+ERROR_LOG = "/tmp/cinebox_error.log"
+
+
+def redactSecrets(text):
+    """Remove API keys, tokens and passwords from text that will be shared."""
+    text = re.sub(r"(?i)((?:api_?key|key|token|pass(?:word)?|pwd)=)[^&\s\"']+", r"\1***", text)
+    text = re.sub(r"\b[0-9a-fA-F]{32}\b", "***", text)
+    return text
+
+
+def makeErrorReport(path=None):
+    """Write a shareable report (version, system, safe settings, recent errors)."""
+    if path is None:
+        base = "/media/hdd" if os.path.isdir("/media/hdd") else "/tmp"
+        path = os.path.join(base, "CineBox_error_report.txt")
+    lines = ["CineBox error report", "Version: %s" % VERSION, "Time: %s" % time.strftime("%Y-%m-%d %H:%M:%S"),
+             "Python: %s" % sys.version.split()[0]]
+    for f in ("/etc/image-version", "/etc/issue"):
+        try:
+            with open(f, encoding="utf-8", errors="replace") as fh:
+                lines.append("%s: %s" % (f, " | ".join(x.strip() for x in fh.read().splitlines() if x.strip())[:300]))
+            break
+        except Exception:
+            pass
+    try:
+        c = loadCfg()
+        safe = ("lang", "theme", "sort", "meta_lang", "splash", "btn_style", "auto_posters", "sub_langs")
+        lines.append("Settings: " + ", ".join("%s=%s" % (k, c.get(k)) for k in safe))
+        lines.append("Keys set: tmdb=%s subdl=%s opensubtitles=%s" % (
+            bool(c.get("tmdb_key")), bool(c.get("subdl_key")), bool(c.get("os_key"))))
+    except Exception:
+        pass
+    lines.append("")
+    lines.append("---- recent errors ----")
+    try:
+        with open(ERROR_LOG, encoding="utf-8", errors="replace") as fh:
+            log = fh.read().splitlines()[-300:]
+        lines.extend(log if log else [tr("errlog_empty")])
+    except Exception:
+        lines.append(tr("errlog_empty"))
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(redactSecrets("\n".join(lines)) + "\n")
+    return path
+
+
 def makeBackup(path=BACKUP_FILE):
     data = {"cfg": loadCfg(), "resume": loadJson(RESUME_FILE),
             "watched": loadJson(WATCHED_FILE), "subdelay": loadJson(DELAY_FILE),
@@ -1151,11 +1233,11 @@ def baseDir():
 
 def cacheDir():
     base = "/media/hdd" if os.path.isdir("/media/hdd") else "/tmp"
-    d = os.path.join(base, ".moviehdd")
+    d = os.path.join(base, ".cinebox")
     try:
         os.makedirs(os.path.join(d, "posters"), exist_ok=True)
     except Exception:
-        d = "/tmp/.moviehdd"
+        d = "/tmp/.cinebox"
         try:
             os.makedirs(os.path.join(d, "posters"), exist_ok=True)
         except Exception:
@@ -1968,7 +2050,7 @@ def findSubFiles(path):
     return sorted(out)
 
 
-SUBPREF_FILE = "/media/hdd/.moviehdd_subpref.json"
+SUBPREF_FILE = "/media/hdd/.cinebox_subpref.json"
 
 
 def seriesGroup(path):
@@ -3228,7 +3310,7 @@ def setPixFile(widget, kind, w, h):
 
 
 def buildMainSkin():
-    s = ['<screen name="MovieHDDScreen" position="0,0" size="1280,720" '
+    s = ['<screen name="CineBoxScreen" position="0,0" size="1280,720" '
          'flags="wfNoBorder" backgroundColor="#0a0d16">',
          BGPIX,
          '<widget name="logo" position="20,10" size="52,52" alphatest="blend" scale="1" />',
@@ -3546,7 +3628,7 @@ class SeriesScreen(Screen):
 # ------------------------------------------------------------- main screen
 # ------------------------------------------------------------------ music
 AUDIO_EXT = (".mp3", ".flac", ".m4a", ".aac", ".ogg", ".opus", ".wav", ".wma", ".mka")
-YT_DIR = "/media/hdd/.moviehdd"
+YT_DIR = "/media/hdd/.cinebox"
 YTDLP = os.path.join(YT_DIR, "yt-dlp")            # downloaded single file
 YTSRC = os.path.join(YT_DIR, "ytsrc")             # same, unpacked (starts faster)
 YTDLP_URL = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp"
@@ -4898,7 +4980,7 @@ class MusicScreen(Screen):
 
 
 @protect
-class MovieHDDScreen(Screen):
+class CineBoxScreen(Screen):
     skin = buildMainSkin()
 
     def __init__(self, session):
@@ -5781,6 +5863,7 @@ class MovieHDDScreen(Screen):
                      (tr("restore"), "_restore")]
         elif section == "tools":
             items = [(tr("diagnostics"), "_diag"),
+                     (tr("errlog"), "_errlog"),
                      (tr("help"), "_help"),
                      (tr("about"), "_about")]
         return items
@@ -5852,6 +5935,12 @@ class MovieHDDScreen(Screen):
                               MessageBox.TYPE_INFO)
         elif key == "_about":
             self.session.open(MessageBox, tr("about_text") % VERSION, MessageBox.TYPE_INFO)
+        elif key == "_errlog":
+            try:
+                self.session.open(MessageBox, tr("errlog_ok") % makeErrorReport(),
+                                  MessageBox.TYPE_INFO)
+            except Exception as e:
+                self.session.open(MessageBox, str(e), MessageBox.TYPE_ERROR)
         elif key == "_backup":
             try:
                 self.session.open(MessageBox, tr("backup_ok") % makeBackup(),
@@ -6041,12 +6130,13 @@ class SplashScreen(Screen):
 
 
 def main(session, **kwargs):
+    migrateLegacy()
     def done(result=None):
         if result == "reload":
-            session.openWithCallback(done, MovieHDDScreen)
+            session.openWithCallback(done, CineBoxScreen)
 
     def start(*a):
-        session.openWithCallback(done, MovieHDDScreen)
+        session.openWithCallback(done, CineBoxScreen)
     logError_text("splash: main() v%s, setting=%r" % (VERSION, loadCfg().get("splash", "1")))
     if str(loadCfg().get("splash", "1")) == "1":
         try:

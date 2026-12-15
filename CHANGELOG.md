@@ -1,5 +1,9 @@
 # Changelog
 
+## 9.7
+- Internal name changed from `moviehdd` to `cinebox`: package `enigma2-plugin-extensions-cinebox`, folder `Extensions/CineBox`, settings `/etc/enigma2/cinebox.json`. Your settings, resume points, watched marks, music lists and cache are migrated automatically on first start (old files are kept as a backup). The old package is replaced on install.
+- New: Settings, Tools and help, **Save error report**: writes `CineBox_error_report.txt` (version, system, safe settings, recent errors, keys removed) to the hard disk.
+
 ## 9.6
 - Poster cards: progress bar and "Resume / Watched" line moved up so the selection frame no longer clips them.
 
