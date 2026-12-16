@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.1
+- The automatic update check runs at most once an hour instead of once a day, so a new release is offered the next time you open the plugin.
+
 ## 10.0
 - New official logo: splash screen (all 10 themes), header logo and plugin icon.
 - Settings and data are saved to `CineBox_backup_before_update.json` on the hard disk before an update is installed.

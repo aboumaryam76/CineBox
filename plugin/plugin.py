@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.0"
+VERSION = "10.1"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -1500,6 +1500,7 @@ def tmdbGenreIds(key, kind, mid):
 
 
 UPDATE_BASE = "https://raw.githubusercontent.com/aboumaryam76/CineBox/main"
+UPDATE_EVERY = 3600          # seconds between automatic checks (the request is a 100-byte text file)
 
 
 def versionKey(v):
@@ -6058,7 +6059,7 @@ class CineBoxScreen(Screen):
         if str(loadCfg().get("auto_update", "1")) != "1":
             return
         st = loadJson(self.updFile())
-        if time.time() - float(st.get("ts", 0) or 0) < 86400:
+        if time.time() - float(st.get("ts", 0) or 0) < UPDATE_EVERY:
             return
         self.checkUpdate(manual=False)
 
