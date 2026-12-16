@@ -1,5 +1,8 @@
 # Changelog
 
+## 9.9
+- First start without a TMDB key: a one-time notice explains where to get the free key. The help screen lists the free keys (TMDB, SubDL, OpenSubtitles). No keys are included in the package.
+
 ## 9.8
 - Unified search: the red key searches movies, series and music together (file title, TMDB name, artist).
 - Genre filter (key 7) using TMDB genres, read in the background the first time. BACK clears it.
