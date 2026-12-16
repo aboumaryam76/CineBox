@@ -1,5 +1,10 @@
 # Changelog
 
+## 10.0
+- New official logo: splash screen (all 10 themes), header logo and plugin icon.
+- Settings and data are saved to `CineBox_backup_before_update.json` on the hard disk before an update is installed.
+- Test suite added in `tests/` (`python3 tests/run_all.py`), plus CONTRIBUTING.md and issue templates.
+
 ## 9.9
 - First start without a TMDB key: a one-time notice explains where to get the free key. The help screen lists the free keys (TMDB, SubDL, OpenSubtitles). No keys are included in the package.
 

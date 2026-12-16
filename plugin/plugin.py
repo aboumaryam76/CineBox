@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "9.9"
+VERSION = "10.0"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -1103,6 +1103,7 @@ def fmtTime(sec):
 
 
 BACKUP_FILE = "/media/hdd/CineBox_backup.json"
+PRE_UPDATE_BACKUP = "/media/hdd/CineBox_backup_before_update.json"
 
 
 ERROR_LOG = "/tmp/cinebox_error.log"
@@ -6094,7 +6095,12 @@ class CineBoxScreen(Screen):
                                                  MessageBox.TYPE_ERROR))
 
     def doUpdate(self, info):
-        return installPackage(downloadUpdate(info))
+        pkg = downloadUpdate(info)
+        try:                       # safety copy of settings and data before replacing the plugin
+            makeBackup(PRE_UPDATE_BACKUP)
+        except Exception:
+            logError()
+        return installPackage(pkg)
 
     def updateDone(self, res):
         code, out = res

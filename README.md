@@ -73,6 +73,7 @@ python3 tools/build_ipk.py
 The package is written to `dist/`. The version is read from `VERSION` in `plugin/plugin.py`.
 
 ## Notes
+- Tests: `python3 tests/run_all.py` (Python 3 and Pillow, no receiver needed). Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 - Settings are stored in `/etc/enigma2/cinebox.json`. Upgrading from the old `moviehdd` package copies your settings and data to the new names automatically; the old files are left untouched as a backup.
 - Settings, resume and watched data live outside the plugin folder and survive updates.
 - Never commit your API keys. `.gitignore` already excludes the settings and backup files.
