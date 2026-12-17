@@ -10,7 +10,7 @@ P=p.MHPlayer
 def session(startPos, endPos, length=7000):
     q=P.__new__(P); q.mhPath="/m/x.mkv"; q.mhSeeking=False; q.mhStart=startPos; q.mhLast=None
     pos={"v":(endPos,length)}
-    q.getPos=lambda: pos["v"]
+    q.getPos=lambda: pos["v"]; q.getPosLoose=lambda: pos["v"]
     q.savePos=lambda: P.savePos(q)
     P.savePos(q)              # periodic save
     P.finalSave(q)            # exit

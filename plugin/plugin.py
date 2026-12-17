@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.2"
+VERSION = "10.3"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -2599,7 +2599,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         except Exception:
             logError()
         self.playItem(self.idx, self.startPos)
-        self.saveTimer.start(15000, False)
+        self.saveTimer.start(5000, False)
         self.updTimer.start(1000, False)
         self.ovTimer.start(250, False)
         self.applySubStyle()
@@ -2689,6 +2689,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
     def beginSeek(self, startPos):
         self.mhStart = startPos
         self.mhTries = 0
+        self.mhSent = 0
         self.mhSeeking = startPos > 0
         if self.mhSeeking:
             self.seekTimer.start(1000, False)
@@ -2731,22 +2732,44 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         except Exception:
             return None
 
+    def getPosLoose(self):
+        """(position, length) in seconds.  Unlike getPos it works when the player
+        cannot tell the length (length = 0) - saving must not depend on it."""
+        try:
+            service = self.session.nav.getCurrentService()
+            seek = service and service.seek()
+            if not seek:
+                return None
+            p = seek.getPlayPosition()
+            if p[0]:
+                return None
+            ln = seek.getLength()
+            length = 0.0 if ln[0] else ln[1] / 90000.0
+            return p[1] / 90000.0, max(0.0, length)
+        except Exception:
+            return None
+
     def trySeek(self):
+        """Jump to the saved position.  The player often ignores a seek sent before it
+        is really playing, so the jump is repeated until the position confirms it."""
         self.mhTries += 1
-        pl = self.getPos()
-        if pl and pl[1] > 0:
+        pl = self.getPosLoose()
+        if pl and getattr(self, "mhSent", 0) and pl[0] >= self.mhStart - 8:
+            self.mhSeeking = False
+            self.seekTimer.stop()
+            logError_text("resume: jumped to %ds, confirmed after %d tries" % (self.mhStart, self.mhTries))
+            return
+        if pl and (not getattr(self, "mhSent", 0) or self.mhTries - self.mhSent >= 3):
             try:
                 service = self.session.nav.getCurrentService()
                 service.seek().seekTo(int(self.mhStart * 90000))
+                self.mhSent = self.mhTries
             except Exception:
                 pass
+        if self.mhTries > 40:
             self.mhSeeking = False
             self.seekTimer.stop()
-            logError_text("resume: jumped to %ds after %d tries" % (self.mhStart, self.mhTries))
-        elif self.mhTries > 20:
-            self.mhSeeking = False
-            self.seekTimer.stop()
-            logError_text("resume: could not jump to %ds (no length from the player)" % self.mhStart)
+            logError_text("resume: could not confirm the jump to %ds" % self.mhStart)
 
     def writePos(self, pl):
         if not self.mhPath:
@@ -2763,7 +2786,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
     def savePos(self):
         if self.mhSeeking:
             return
-        pl = self.getPos()
+        pl = self.getPosLoose()
         if pl:
             self.mhLast = pl
             self.writePos(pl)
@@ -2772,7 +2795,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         if self.mhSeeking:
             logError_text("resume: exit while still seeking, nothing saved (%s)" % os.path.basename(self.mhPath or ""))
             return
-        pl = self.getPos() or self.mhLast
+        pl = self.getPosLoose() or self.mhLast
         if pl:
             self.writePos(pl)
             logError_text("resume: saved %ds of %ds, started at %ds (%s)"

@@ -1,5 +1,9 @@
 # Changelog
 
+## 10.3
+- Resume fixed: the jump to the saved position is repeated until the player confirms it (it used to be sent once, often too early, so the film restarted from the beginning).
+- The position is saved every 5 seconds and no longer depends on the player reporting the film length.
+
 ## 10.2
 - Fixed: posters of series and some films disappeared after the 9.7 rename (stored paths pointed to the old cache folder). They are found again automatically, no re-download needed.
 - The update check now runs every time the plugin opens and bypasses GitHub's cache, so a new release is offered immediately. Answering "No" is remembered for 6 hours only.
