@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.3"
+VERSION = "10.4"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -3333,9 +3333,6 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
                                       list=items)
 
     def jumpToTime(self):
-        from Screens.InputBox import InputBox
-        from Components.Input import Input
-
         def got(val):
             try:
                 mins = int(str(val).strip())
@@ -3344,10 +3341,10 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
             try:
                 service = self.session.nav.getCurrentService()
                 service.seek().seekTo(int(mins * 60 * 90000))
+                self.showMsg("-> %d min" % mins)
             except Exception:
                 logError()
-        self.session.openWithCallback(got, InputBox, title=tr("jump_q"), text="0",
-                                      maxSize=4, type=Input.NUMBER)
+        self.session.openWithCallback(got, MinuteInput, tr("jump_q"))
 
     def episodeList(self):
         items = [((">> " if i == self.idx else "") + t, i)
@@ -5166,6 +5163,48 @@ class MusicScreen(Screen):
 
 
 @protect
+class MinuteInput(Screen):
+    """Small number pad for 'go to minute': every digit is appended (the stock
+    InputBox kept only one digit).  OK confirms, LEFT/RED erase, BACK cancels."""
+    skin = """
+    <screen name="CineBoxMinute" position="center,center" size="560,190" flags="wfNoBorder" backgroundColor="#101626">
+        <eLabel position="0,0" size="560,190" backgroundColor="#101626" zPosition="-2" />
+        <eLabel position="0,0" size="560,4" backgroundColor="#2e7dff" zPosition="-1" />
+        <widget name="q" position="24,18" size="512,40" font="Regular;28" foregroundColor="#ffffff" backgroundColor="#101626" transparent="1" />
+        <widget name="val" position="24,72" size="512,60" font="Regular;44" foregroundColor="#ffd75e" backgroundColor="#101626" transparent="1" />
+        <widget name="hint" position="24,146" size="512,30" font="Regular;20" foregroundColor="#98a3bf" backgroundColor="#101626" transparent="1" />
+    </screen>"""
+
+    def __init__(self, session, title, start=""):
+        self.skin = themed(type(self).skin)
+        Screen.__init__(self, session)
+        self.digits = str(start or "")[:4]
+        self["q"] = Label(title)
+        self["val"] = Label("")
+        self["hint"] = Label("OK = go    < = erase    BACK = cancel")
+        keys = {str(n): (lambda n=n: self.press(n)) for n in range(10)}
+        keys.update({"ok": self.accept, "cancel": lambda: self.close(None),
+                     "left": self.erase, "red": self.erase})
+        self["actions"] = ActionMap(["OkCancelActions", "NumberActions", "DirectionActions", "ColorActions"],
+                                    keys, -2)
+        self.show()
+
+    def show(self):
+        self["val"].setText((self.digits or "") + "_")
+
+    def press(self, n):
+        if len(self.digits) < 4:
+            self.digits += str(n)
+        self.show()
+
+    def erase(self):
+        self.digits = self.digits[:-1]
+        self.show()
+
+    def accept(self):
+        self.close(self.digits if self.digits else None)
+
+
 class HelpScreen(Screen):
     skin = """
     <screen name="CineBoxHelp" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#0a0d16">

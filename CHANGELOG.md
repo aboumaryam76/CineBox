@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.4
+- "Go to minute" in the player: new number pad that keeps every digit (the old box accepted only one), shows what you typed, OK jumps, LEFT/RED erase.
+
 ## 10.3
 - Resume fixed: the jump to the saved position is repeated until the player confirms it (it used to be sent once, often too early, so the film restarted from the beginning).
 - The position is saved every 5 seconds and no longer depends on the player reporting the film length.
