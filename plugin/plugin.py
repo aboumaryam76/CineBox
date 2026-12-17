@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.1"
+VERSION = "10.2"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -1390,10 +1390,50 @@ def scanLibrary(base):
     return movies, series
 
 
+def fixPosterPath(p, cdir=None):
+    """Poster paths are stored absolutely; after the cache folder was renamed
+    (.moviehdd -> .cinebox) they pointed nowhere.  Find the file by its name."""
+    if p and os.path.isfile(p):
+        return p
+    if not p:
+        return ""
+    bn = os.path.basename(p)
+    cdir = cdir or cacheDir()
+    new = os.path.join(cdir, "posters", bn)
+    if os.path.isfile(new):
+        return new
+    for old in ("/media/hdd/.moviehdd", "/tmp/.moviehdd"):
+        cand = os.path.join(old, "posters", bn)
+        if os.path.isfile(cand):
+            try:
+                import shutil
+                shutil.copy2(cand, new)
+                return new
+            except Exception:
+                return cand
+    return ""
+
+
+def repairPosterPaths(meta, cdir):
+    """Point every stored poster path at the file that really exists. True if changed."""
+    changed = False
+    for m in meta.values():
+        try:
+            p = m.get("poster")
+            if p and not os.path.isfile(p):
+                q = fixPosterPath(p, cdir)
+                if q:
+                    m["poster"] = q
+                    changed = True
+        except Exception:
+            pass
+    return changed
+
+
 def itemPoster(item, meta):
     m = meta.get(item["key"]) or {}
-    p = m.get("poster")
-    if p and os.path.isfile(p):
+    p = fixPosterPath(m.get("poster"))
+    if p:
         return p
     if item["kind"] == "music":
         g = gridCoverPath(cacheDir(), item["path"])
@@ -1500,7 +1540,8 @@ def tmdbGenreIds(key, kind, mid):
 
 
 UPDATE_BASE = "https://raw.githubusercontent.com/aboumaryam76/CineBox/main"
-UPDATE_EVERY = 3600          # seconds between automatic checks (the request is a 100-byte text file)
+UPDATE_EVERY = 0             # automatic check at every start (the request is a 100-byte text file)
+SKIP_FOR = 6 * 3600          # after answering "No", do not ask again about that version for 6 hours
 
 
 def versionKey(v):
@@ -1520,7 +1561,8 @@ def parseLatest(text):
 
 
 def fetchLatest(base=None):
-    raw = httpGet((base or UPDATE_BASE) + "/releases/latest.txt", timeout=12, lax=True)
+    raw = httpGet((base or UPDATE_BASE) + "/releases/latest.txt?t=%d" % int(time.time()),
+                  headers={"Cache-Control": "no-cache"}, timeout=12, lax=True)
     info = parseLatest(raw.decode("utf-8", "replace"))
     if not info:
         raise ValueError("bad latest.txt")
@@ -2700,9 +2742,11 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
                 pass
             self.mhSeeking = False
             self.seekTimer.stop()
+            logError_text("resume: jumped to %ds after %d tries" % (self.mhStart, self.mhTries))
         elif self.mhTries > 20:
             self.mhSeeking = False
             self.seekTimer.stop()
+            logError_text("resume: could not jump to %ds (no length from the player)" % self.mhStart)
 
     def writePos(self, pl):
         if not self.mhPath:
@@ -2726,10 +2770,15 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
 
     def finalSave(self):
         if self.mhSeeking:
+            logError_text("resume: exit while still seeking, nothing saved (%s)" % os.path.basename(self.mhPath or ""))
             return
         pl = self.getPos() or self.mhLast
         if pl:
             self.writePos(pl)
+            logError_text("resume: saved %ds of %ds, started at %ds (%s)"
+                          % (pl[0], pl[1], self.mhStart, os.path.basename(self.mhPath or "")))
+        else:
+            logError_text("resume: no position available at exit (%s)" % os.path.basename(self.mhPath or ""))
 
     def skip(self, secs):
         self.showOSD()
@@ -5171,6 +5220,11 @@ class CineBoxScreen(Screen):
         self.base = baseDir()
         self.cdir = cacheDir()
         self.meta = loadJson(os.path.join(self.cdir, "meta.json"))
+        try:
+            if repairPosterPaths(self.meta, self.cdir):
+                saveJson(os.path.join(self.cdir, "meta.json"), self.meta)
+        except Exception:
+            logError()
         self.resume = {}
         self.watched = {}
         self.movies = []
@@ -6076,7 +6130,9 @@ class CineBoxScreen(Screen):
         st = loadJson(self.updFile())
         st["ts"] = time.time()
         saveJson(self.updFile(), st)
-        if updateAvailable(info) and (manual or info["version"] != st.get("skip")):
+        skipped = (info["version"] == st.get("skip")
+                   and time.time() - float(st.get("skip_ts", 0) or 0) < SKIP_FOR)
+        if updateAvailable(info) and (manual or not skipped):
             self.session.openWithCallback(
                 lambda ok, i=info: self.startUpdate(i) if ok else self.skipUpdate(i),
                 MessageBox, tr("upd_new") % (info["version"], VERSION), MessageBox.TYPE_YESNO)
@@ -6086,6 +6142,7 @@ class CineBoxScreen(Screen):
     def skipUpdate(self, info):
         st = loadJson(self.updFile())
         st["skip"] = info["version"]
+        st["skip_ts"] = time.time()
         saveJson(self.updFile(), st)
 
     def startUpdate(self, info):

@@ -82,5 +82,5 @@ n=len(shown); M.firstRunNotice(o3); assert len(shown)==n
 print("PASS first-run key notice shown once, never with a key")
 assert "makeBackup(PRE_UPDATE_BACKUP)" in open(p.__file__,encoding="utf-8").read() and p.PRE_UPDATE_BACKUP.endswith("before_update.json")
 print("PASS settings backed up before an update")
-assert p.UPDATE_EVERY==3600 and "< UPDATE_EVERY" in open(p.__file__,encoding="utf-8").read()
+assert p.UPDATE_EVERY==0 and "< UPDATE_EVERY" in open(p.__file__,encoding="utf-8").read()
 print("PASS update check throttle is one hour")

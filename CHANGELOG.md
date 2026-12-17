@@ -1,5 +1,10 @@
 # Changelog
 
+## 10.2
+- Fixed: posters of series and some films disappeared after the 9.7 rename (stored paths pointed to the old cache folder). They are found again automatically, no re-download needed.
+- The update check now runs every time the plugin opens and bypasses GitHub's cache, so a new release is offered immediately. Answering "No" is remembered for 6 hours only.
+- Resume: the position is now written to the log (Settings > Tools and help > Save error report) to help trace any case where a film does not return to the last stop.
+
 ## 10.1
 - The automatic update check runs at most once an hour instead of once a day, so a new release is offered the next time you open the plugin.
 
