@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.7"
+VERSION = "10.8"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -601,6 +601,19 @@ THEME_ORDER = ("midnight", "gold", "emerald", "crimson", "purple", "ocean",
 
 def setTheme(name):
     _theme[0] = name if name in THEMES else "midnight"
+
+
+def setActive(actionMap, on):
+    """Switch an ActionMap on/off on every image (setEnabled, else execBegin/execEnd)."""
+    try:
+        actionMap.setEnabled(on)
+        return
+    except Exception:
+        pass
+    try:
+        actionMap.execBegin() if on else actionMap.execEnd()
+    except Exception:
+        pass
 
 
 def themed(xml, theme=None):
@@ -2419,6 +2432,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         <widget name="s_4" position="838,606" size="172,30" font="Regular;13" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#0c1630" transparent="1" zPosition="3" />
         <widget name="st_5" pixmap="@DIR@/ic_sub.png" position="1026,610" size="22,22" alphatest="blend" scale="1" zPosition="3" />
         <widget name="s_5" position="1054,606" size="172,30" font="Regular;13" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#0c1630" transparent="1" zPosition="3" />
+        <widget name="jump" position="340,300" size="600,90" font="Regular;40" halign="center" valign="center" foregroundColor="#ffd75e" backgroundColor="#0c1630" zPosition="10" />
         <widget name="state" position="0,0" size="1,1" font="Regular;10" foregroundColor="#0c1630" backgroundColor="#0c1630" transparent="1" zPosition="0" />
         <widget name="ovv" position="0,0" size="1,1" font="Regular;10" foregroundColor="#0c1630" backgroundColor="#0c1630" transparent="1" zPosition="0" />
         <widget name="c_rate" position="0,0" size="1,1" font="Regular;10" foregroundColor="#0c1630" backgroundColor="#0c1630" transparent="1" zPosition="0" />
@@ -2482,6 +2496,8 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
             self[n] = Pixmap() if (not solidGlass and (n in ("logo", "osdbg", "poster", "pframe", "knob")
                                    or n.startswith(("bp_", "bg_", "ic_", "fr_", "cb_", "bd_", "bx_", "st_")))) else Label("")
         self["subtext"] = Label("")
+        self["jump"] = Label("")
+        self.jumpBuf = None
         self.subCues, self.subFile, self.subLast, self.subIdx = [], None, "", 0
         self.subPreview = False
         self.subDelay = 0.0
@@ -2511,6 +2527,13 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
                 "showMovies": self.prevMovie,
             }, -1)
 
+        jk = {str(n): (lambda n=n: self.jumpDigit(n)) for n in range(10)}
+        jk.update({"ok": self.jumpOk, "cancel": self.jumpCancel,
+                   "left": self.jumpErase, "red": self.jumpErase})
+        self["jumpActions"] = ActionMap(
+            ["OkCancelActions", "NumberActions", "DirectionActions", "ColorActions"], jk, 5)
+        setActive(self["jumpActions"], False)
+
         self.seekTimer = Tmr(self.trySeek)
         self.saveTimer = Tmr(self.savePos)
         self.updTimer = Tmr(self.updateOSD)
@@ -2527,6 +2550,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
 
         self.onFirstExecBegin.append(self.begin)
         self.onClose.append(self.cleanup)
+        self.onLayoutFinish.append(lambda: self["jump"].hide())
 
     # --- raw remote keys: play / pause / stop / ffwd / rew / next / prev.
     # Bound at the lowest level because the image's own seek keymap context
@@ -3364,18 +3388,48 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
                                       list=items)
 
     def jumpToTime(self):
-        def got(val):
-            try:
-                mins = int(str(val).strip())
-            except Exception:
-                return
-            try:
-                service = self.session.nav.getCurrentService()
-                service.seek().seekTo(int(mins * 60 * 90000))
-                self.showMsg("-> %d min" % mins)
-            except Exception:
-                logError()
-        self.session.openWithCallback(got, MinuteInput, tr("jump_q"))
+        """Type the minute on the remote; it is shown inside the player itself."""
+        self.jumpBuf = ""
+        setActive(self["jumpActions"], True)
+        self.jumpShow()
+
+    def jumpShow(self):
+        self["jump"].setText("%s\n%s_    (OK)" % (tr("jump_q"), self.jumpBuf or ""))
+        self["jump"].show()
+
+    def jumpDigit(self, n):
+        if self.jumpBuf is None:
+            return
+        if len(self.jumpBuf) < 4:
+            self.jumpBuf += str(n)
+        self.jumpShow()
+
+    def jumpErase(self):
+        if self.jumpBuf is not None:
+            self.jumpBuf = self.jumpBuf[:-1]
+            self.jumpShow()
+
+    def jumpClose(self):
+        self.jumpBuf = None
+        setActive(self["jumpActions"], False)
+        self["jump"].hide()
+
+    def jumpCancel(self):
+        self.jumpClose()
+
+    def jumpOk(self):
+        buf = self.jumpBuf or ""
+        self.jumpClose()
+        if not buf:
+            return
+        try:
+            mins = int(buf)
+            service = self.session.nav.getCurrentService()
+            service.seek().seekTo(int(mins * 60 * 90000))
+            self.showOSD()
+        except Exception:
+            logError()
+
 
     def episodeList(self):
         items = [((">> " if i == self.idx else "") + t, i)
@@ -5194,48 +5248,6 @@ class MusicScreen(Screen):
 
 
 @protect
-class MinuteInput(Screen):
-    """Small number pad for 'go to minute': every digit is appended (the stock
-    InputBox kept only one digit).  OK confirms, LEFT/RED erase, BACK cancels."""
-    skin = """
-    <screen name="CineBoxMinute" position="center,center" size="560,190" flags="wfNoBorder" backgroundColor="#101626">
-        <eLabel position="0,0" size="560,190" backgroundColor="#101626" zPosition="-2" />
-        <eLabel position="0,0" size="560,4" backgroundColor="#2e7dff" zPosition="-1" />
-        <widget name="q" position="24,18" size="512,40" font="Regular;28" foregroundColor="#ffffff" backgroundColor="#101626" transparent="1" />
-        <widget name="val" position="24,72" size="512,60" font="Regular;44" foregroundColor="#ffd75e" backgroundColor="#101626" transparent="1" />
-        <widget name="hint" position="24,146" size="512,30" font="Regular;20" foregroundColor="#98a3bf" backgroundColor="#101626" transparent="1" />
-    </screen>"""
-
-    def __init__(self, session, title, start=""):
-        self.skin = themed(type(self).skin)
-        Screen.__init__(self, session)
-        self.digits = str(start or "")[:4]
-        self["q"] = Label(title)
-        self["val"] = Label("")
-        self["hint"] = Label("OK = go    < = erase    BACK = cancel")
-        keys = {str(n): (lambda n=n: self.press(n)) for n in range(10)}
-        keys.update({"ok": self.accept, "cancel": lambda: self.close(None),
-                     "left": self.erase, "red": self.erase})
-        self["actions"] = ActionMap(["OkCancelActions", "NumberActions", "DirectionActions", "ColorActions"],
-                                    keys, -2)
-        self.refreshVal()
-
-    def refreshVal(self):
-        self["val"].setText((self.digits or "") + "_")
-
-    def press(self, n):
-        if len(self.digits) < 4:
-            self.digits += str(n)
-        self.refreshVal()
-
-    def erase(self):
-        self.digits = self.digits[:-1]
-        self.refreshVal()
-
-    def accept(self):
-        self.close(self.digits if self.digits else None)
-
-
 class HelpScreen(Screen):
     skin = """
     <screen name="CineBoxHelp" position="0,0" size="1280,720" flags="wfNoBorder" backgroundColor="#0a0d16">

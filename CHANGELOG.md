@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.8
+- "Go to minute" is now typed inside the player itself (no separate window): digits appear in the player's own label, OK jumps, LEFT/RED erase, BACK cancels.
+
 ## 10.7
 - Fixed: the "Go to minute" pad did not appear (its refresh method was named show(), which replaced the screen's own show() and kept the window hidden).
 
