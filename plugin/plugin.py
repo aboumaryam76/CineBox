@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.10"
+VERSION = "10.11"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -648,7 +648,7 @@ def themed(xml, theme=None):
 
 _PRO = {
     "en": {"btn_style": "Colour buttons", "btn_auto": "Auto", "btn_solid": "Solid (vivid)", "btn_image": "Glass image", "btn_restart": "Restart the GUI to apply the new button style.", "o_video": "Video", "o_vcodec": "Video codec", "o_audio": "Audio", "o_acodec": "Audio codec", "o_subs": "Subtitles", "o_off": "Off", "splash": "Intro screen", "sub_auto": "Subtitles (%s) fetched automatically", "sett_general": "General", "sett_display": "Display and language", "sett_subs": "Subtitles", "sett_tmdb": "Posters and TMDB", "sett_security": "Security and backup", "sett_tools": "Tools and help", "sett_back": "<< Back to sections", "sett_sub_prefs": "Reset remembered subtitle choices", "sett_sub_reset_ok": "Remembered subtitle choices cleared",
-           "osd_clock": "Player clock", "osd_blur": "Blurred info panel", "pause_bd": "Picture when paused", "player_slow": "The receiver is not starting this file (25 s). Check the hard disk and the file, or try another film.", "jump_time": "Jump to minute...", "jump_q": "Go to minute (number)",
+           "jump_short": "Minute", "osd_clock": "Player clock", "osd_blur": "Blurred info panel", "pause_bd": "Picture when paused", "player_slow": "The receiver is not starting this file (25 s). Check the hard disk and the file, or try another film.", "jump_time": "Jump to minute...", "jump_q": "Go to minute (number)",
            "episode_list": "Episodes / playlist", "sleep": "Sleep timer",
            "sleep_off": "Sleep timer off", "sleep_set": "Playback will stop in %d min",
            "sleep_end": "Sleep timer: stopping playback", "min": "min",
@@ -675,7 +675,7 @@ _PRO = {
            "d_unmark": "Mark unseen", "d_subs": "Subtitles", "d_back": "Back",
            "d_loading": "Loading details...", "d_seasons": "seasons", "d_no_key": "Add a TMDB key to see cast and genres"},
     "ar": {"btn_style": "الأزرار الملونة", "btn_auto": "تلقائي", "btn_solid": "مصمتة (ناصعة)", "btn_image": "صورة زجاجية", "btn_restart": "أعد تشغيل الواجهة لتطبيق شكل الأزرار الجديد.", "o_video": "الفيديو", "o_vcodec": "ترميز الفيديو", "o_audio": "الصوت", "o_acodec": "ترميز الصوت", "o_subs": "الترجمة", "o_off": "معطّلة", "splash": "شاشة البداية", "sub_auto": "تم جلب الترجمة (%s) تلقائياً", "sett_general": "عام", "sett_display": "العرض واللغة", "sett_subs": "الترجمة", "sett_tmdb": "الملصقات و TMDB", "sett_security": "الأمان والنسخ الاحتياطي", "sett_tools": "أدوات ومساعدة", "sett_back": "<< العودة إلى الأقسام", "sett_sub_prefs": "مسح اختيارات الترجمة المحفوظة", "sett_sub_reset_ok": "تم مسح اختيارات الترجمة المحفوظة",
-           "osd_clock": "ساعة المشغّل", "osd_blur": "لوحة المعلومات بخلفية ضبابية", "pause_bd": "صورة عند الإيقاف", "player_slow": "الجهاز لا يبدأ تشغيل هذا الملف (25 ثانية). افحص القرص الصلب والملف أو جرّب فيلماً آخر.", "jump_time": "اذهب إلى الدقيقة...", "jump_q": "اذهب إلى الدقيقة (رقم)",
+           "jump_short": "الدقيقة", "osd_clock": "ساعة المشغّل", "osd_blur": "لوحة المعلومات بخلفية ضبابية", "pause_bd": "صورة عند الإيقاف", "player_slow": "الجهاز لا يبدأ تشغيل هذا الملف (25 ثانية). افحص القرص الصلب والملف أو جرّب فيلماً آخر.", "jump_time": "اذهب إلى الدقيقة...", "jump_q": "اذهب إلى الدقيقة (رقم)",
            "episode_list": "الحلقات / قائمة التشغيل", "sleep": "مؤقت النوم",
            "sleep_off": "تم إيقاف مؤقت النوم", "sleep_set": "سيتوقف التشغيل بعد %d دقيقة",
            "sleep_end": "مؤقت النوم: إيقاف التشغيل", "min": "د",
@@ -702,7 +702,7 @@ _PRO = {
            "d_unmark": "غير مشاهد", "d_subs": "الترجمة", "d_back": "رجوع",
            "d_loading": "جارٍ تحميل التفاصيل...", "d_seasons": "مواسم", "d_no_key": "أضف مفتاح TMDB لعرض الممثلين والتصنيف"},
     "fr": {"btn_style": "Boutons de couleur", "btn_auto": "Auto", "btn_solid": "Pleins (vifs)", "btn_image": "Image verre", "btn_restart": "Redemarrez la GUI pour appliquer le style.", "o_video": "Vidéo", "o_vcodec": "Codec vidéo", "o_audio": "Audio", "o_acodec": "Codec audio", "o_subs": "Sous-titres", "o_off": "Désactivé", "splash": "Écran d'accueil", "sub_auto": "Sous-titres (%s) récupérés automatiquement", "sett_general": "Général", "sett_display": "Affichage et langue", "sett_subs": "Sous-titres", "sett_tmdb": "Affiches et TMDB", "sett_security": "Sécurité et sauvegarde", "sett_tools": "Outils et aide", "sett_back": "<< Retour aux sections", "sett_sub_prefs": "Effacer les choix de sous-titres mémorisés", "sett_sub_reset_ok": "Choix de sous-titres effacés",
-           "osd_clock": "Horloge du lecteur", "osd_blur": "Panneau info flouté", "pause_bd": "Image en pause", "player_slow": "Le récepteur ne démarre pas ce fichier (25 s). Vérifiez le disque dur et le fichier, ou essayez un autre film.", "jump_time": "Aller à la minute...", "jump_q": "Aller à la minute (nombre)",
+           "jump_short": "Minute", "osd_clock": "Horloge du lecteur", "osd_blur": "Panneau info flouté", "pause_bd": "Image en pause", "player_slow": "Le récepteur ne démarre pas ce fichier (25 s). Vérifiez le disque dur et le fichier, ou essayez un autre film.", "jump_time": "Aller à la minute...", "jump_q": "Aller à la minute (nombre)",
            "episode_list": "Épisodes / liste", "sleep": "Minuteur de veille",
            "sleep_off": "Minuteur désactivé", "sleep_set": "Arrêt de la lecture dans %d min",
            "sleep_end": "Minuteur : arrêt de la lecture", "min": "min",
@@ -2433,7 +2433,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         <widget name="s_4" position="838,606" size="172,30" font="Regular;13" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#0c1630" transparent="1" zPosition="3" />
         <widget name="st_5" pixmap="@DIR@/ic_sub.png" position="1026,610" size="22,22" alphatest="blend" scale="1" zPosition="3" />
         <widget name="s_5" position="1054,606" size="172,30" font="Regular;13" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#0c1630" transparent="1" zPosition="3" />
-        <widget name="jump" position="340,300" size="600,90" font="Regular;40" halign="center" valign="center" foregroundColor="#ffd75e" backgroundColor="#0c1630" zPosition="10" />
+        <widget name="jump" position="450,330" size="380,64" font="Regular;34" halign="center" valign="center" foregroundColor="#ffd75e" backgroundColor="#0c1630" zPosition="10" />
         <widget name="clock" position="1150,446" size="110,28" font="Regular;20" halign="center" valign="center" foregroundColor="#ffffff" backgroundColor="#0c1630" zPosition="5" />
         <widget name="pbd" position="0,0" size="1280,720" zPosition="-5" scale="1" />
         <widget name="state" position="0,0" size="1,1" font="Regular;10" foregroundColor="#0c1630" backgroundColor="#0c1630" transparent="1" zPosition="0" />
@@ -2523,25 +2523,22 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
             {
                 "menu": self.playerMenu,
                 "subtitleSelection": self.subtitleSettings,  # SUBT key
-                "ok": self.okPressed,
-                "cancel": self.exit,
-                "red": self.audioSelection,
+                "ok": self.okKey,
+                "cancel": self.cancelKey,
+                "red": self.redKey,
                 "green": self.subtitleSelection,
                 "yellow": self.fetchSubs,
                 "blue": self.nextMovie,
-                "left": lambda: self.moveFocus(-1),
+                "left": self.leftKey,
                 "right": lambda: self.moveFocus(1),
                 "up": self.showOSD,
                 "down": self.showOSD,
                 "showMovies": self.prevMovie,
             }, -1)
 
-        jk = {str(n): (lambda n=n: self.jumpDigit(n)) for n in range(10)}
-        jk.update({"ok": self.jumpOk, "cancel": self.jumpCancel,
-                   "left": self.jumpErase, "red": self.jumpErase})
-        self["jumpActions"] = ActionMap(
-            ["OkCancelActions", "NumberActions", "DirectionActions", "ColorActions"], jk, 5)
-        setActive(self["jumpActions"], False)
+        # digits only matter while the minute is being typed (jumpBuf is not None)
+        self["numActions"] = ActionMap(
+            ["NumberActions"], {str(n): (lambda n=n: self.jumpDigit(n)) for n in range(10)}, -1)
 
         self.seekTimer = Tmr(self.trySeek)
         self.saveTimer = Tmr(self.savePos)
@@ -3103,6 +3100,30 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         self.applyFocus()
         self.hideTimer.start(6000, True)
 
+    def okKey(self):
+        if self.jumpBuf is not None:
+            self.jumpOk()
+        else:
+            self.okPressed()
+
+    def cancelKey(self):
+        if self.jumpBuf is not None:
+            self.jumpCancel()
+        else:
+            self.exit()
+
+    def redKey(self):
+        if self.jumpBuf is not None:
+            self.jumpErase()
+        else:
+            self.audioSelection()
+
+    def leftKey(self):
+        if self.jumpBuf is not None:
+            self.jumpErase()
+        else:
+            self.moveFocus(-1)
+
     def okPressed(self):
         if not self.osdVisible:
             self.doKey("playpause")        # OK = pause / resume
@@ -3477,11 +3498,10 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
     def jumpToTime(self):
         """Type the minute on the remote; it is shown inside the player itself."""
         self.jumpBuf = ""
-        setActive(self["jumpActions"], True)
         self.jumpShow()
 
     def jumpShow(self):
-        self["jump"].setText("%s\n%s_    (OK)" % (tr("jump_q"), self.jumpBuf or ""))
+        self["jump"].setText("%s:  %s_" % (tr("jump_short"), self.jumpBuf or ""))
         self["jump"].show()
 
     def jumpDigit(self, n):
@@ -3498,7 +3518,6 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
 
     def jumpClose(self):
         self.jumpBuf = None
-        setActive(self["jumpActions"], False)
         self["jump"].hide()
 
     def jumpCancel(self):

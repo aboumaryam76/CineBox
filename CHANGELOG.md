@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.11
+- "Go to minute": small one-line box ("Minute: 15_"). While it is open, OK jumps, EXIT closes only the box (it no longer leaves the film), LEFT/RED erase. The keys are handled by the player's own key map instead of a second map that Enigma2 did not activate.
+
 ## 10.10
 - Fixed a crash when opening the player (10.8 and 10.9): a hook that Enigma2 runs as text was given as a function. A test now guards against it.
 
