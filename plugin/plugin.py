@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.4"
+VERSION = "10.5"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -2134,6 +2134,7 @@ def playWithResume(session, playlist, idx, resume, callback):
     """playlist = [(title, path)]. Asks to resume when a position is saved."""
     path = playlist[idx][1]
     pos = resume.get(path, 0)
+    logError_text("resume: opening %s, saved position %ss" % (os.path.basename(path), pos))
 
     def start(startPos):
         session.openWithCallback(callback, MHPlayer, playlist, idx, startPos)
@@ -2605,6 +2606,11 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         self.applySubStyle()
 
     def cleanup(self):
+        if not self.closing:               # closed by some other path than exit()
+            try:
+                self.finalSave()
+            except Exception:
+                logError()
         self.restoreAspect()
         try:
             if eActionMap:
@@ -2754,7 +2760,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         is really playing, so the jump is repeated until the position confirms it."""
         self.mhTries += 1
         pl = self.getPosLoose()
-        if pl and getattr(self, "mhSent", 0) and pl[0] >= self.mhStart - 8:
+        if pl and getattr(self, "mhSent", 0) and pl[0] >= self.mhStart - 30:
             self.mhSeeking = False
             self.seekTimer.stop()
             logError_text("resume: jumped to %ds, confirmed after %d tries" % (self.mhStart, self.mhTries))
@@ -2784,12 +2790,18 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
             setLength(self.mhPath, length)
 
     def savePos(self):
-        if self.mhSeeking:
-            return
         pl = self.getPosLoose()
+        if self.mhSeeking:
+            # the jump may already have worked without being confirmed yet
+            if not (pl and getattr(self, "mhSent", 0) and pl[0] >= self.mhStart - 30):
+                return
+            self.mhSeeking = False
         if pl:
             self.mhLast = pl
             self.writePos(pl)
+            self.mhTick = getattr(self, "mhTick", 0) + 1
+            if self.mhTick % 12 == 1:                 # about once a minute in the log
+                logError_text("resume: playing %ds of %ds (%s)" % (pl[0], pl[1], os.path.basename(self.mhPath or "")))
 
     def finalSave(self):
         if self.mhSeeking:

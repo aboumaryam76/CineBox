@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.5
+- Resume: the position is also saved when the player closes by any path, a jump that lands slightly before the saved point (video keyframes) no longer blocks saving, and the log records what the player opened with and the position about once a minute.
+
 ## 10.4
 - "Go to minute" in the player: new number pad that keeps every digit (the old box accepted only one), shows what you typed, OK jumps, LEFT/RED erase.
 

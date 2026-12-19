@@ -35,3 +35,11 @@ k=Seek(1,length_ok=False); q=player(k); q.mhSeeking=False; k.pos=1080
 P.savePos(q); assert p.loadJson(p.RESUME_FILE)["/m/x.mkv"]==1080
 k.pos=1500; P.finalSave(q); assert p.loadJson(p.RESUME_FILE)["/m/x.mkv"]==1500
 print("PASS resume jump retried until confirmed, position saved even without length")
+# a jump that lands a little before the saved point (keyframes) must not block saving
+k=Seek(1); q=player(k); q.mhSent=1; k.pos=1080-20
+P.savePos(q); assert not q.mhSeeking
+k.pos=1700; P.finalSave(q); assert p.loadJson(p.RESUME_FILE)["/m/x.mkv"]==1700
+# exit while the jump is still unconfirmed far from the target saves nothing (would store 0)
+k=Seek(99); q=player(k); k.pos=3; p.setResume("/m/x.mkv",1700)
+P.finalSave(q); assert p.loadJson(p.RESUME_FILE)["/m/x.mkv"]==1700
+print("PASS keyframe-early landing still saves; unconfirmed jump never overwrites")
