@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.6
+- Player start is now timed in the log ("started after N s"). If no picture appears within 25 s a message says the receiver or the file is not responding, so a stall can be told apart from a plugin problem.
+
 ## 10.5
 - Resume: the position is also saved when the player closes by any path, a jump that lands slightly before the saved point (video keyframes) no longer blocks saving, and the log records what the player opened with and the position about once a minute.
 

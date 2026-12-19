@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.5"
+VERSION = "10.6"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -635,7 +635,7 @@ def themed(xml, theme=None):
 
 _PRO = {
     "en": {"btn_style": "Colour buttons", "btn_auto": "Auto", "btn_solid": "Solid (vivid)", "btn_image": "Glass image", "btn_restart": "Restart the GUI to apply the new button style.", "o_video": "Video", "o_vcodec": "Video codec", "o_audio": "Audio", "o_acodec": "Audio codec", "o_subs": "Subtitles", "o_off": "Off", "splash": "Intro screen", "sub_auto": "Subtitles (%s) fetched automatically", "sett_general": "General", "sett_display": "Display and language", "sett_subs": "Subtitles", "sett_tmdb": "Posters and TMDB", "sett_security": "Security and backup", "sett_tools": "Tools and help", "sett_back": "<< Back to sections", "sett_sub_prefs": "Reset remembered subtitle choices", "sett_sub_reset_ok": "Remembered subtitle choices cleared",
-           "jump_time": "Jump to minute...", "jump_q": "Go to minute (number)",
+           "player_slow": "The receiver is not starting this file (25 s). Check the hard disk and the file, or try another film.", "jump_time": "Jump to minute...", "jump_q": "Go to minute (number)",
            "episode_list": "Episodes / playlist", "sleep": "Sleep timer",
            "sleep_off": "Sleep timer off", "sleep_set": "Playback will stop in %d min",
            "sleep_end": "Sleep timer: stopping playback", "min": "min",
@@ -662,7 +662,7 @@ _PRO = {
            "d_unmark": "Mark unseen", "d_subs": "Subtitles", "d_back": "Back",
            "d_loading": "Loading details...", "d_seasons": "seasons", "d_no_key": "Add a TMDB key to see cast and genres"},
     "ar": {"btn_style": "الأزرار الملونة", "btn_auto": "تلقائي", "btn_solid": "مصمتة (ناصعة)", "btn_image": "صورة زجاجية", "btn_restart": "أعد تشغيل الواجهة لتطبيق شكل الأزرار الجديد.", "o_video": "الفيديو", "o_vcodec": "ترميز الفيديو", "o_audio": "الصوت", "o_acodec": "ترميز الصوت", "o_subs": "الترجمة", "o_off": "معطّلة", "splash": "شاشة البداية", "sub_auto": "تم جلب الترجمة (%s) تلقائياً", "sett_general": "عام", "sett_display": "العرض واللغة", "sett_subs": "الترجمة", "sett_tmdb": "الملصقات و TMDB", "sett_security": "الأمان والنسخ الاحتياطي", "sett_tools": "أدوات ومساعدة", "sett_back": "<< العودة إلى الأقسام", "sett_sub_prefs": "مسح اختيارات الترجمة المحفوظة", "sett_sub_reset_ok": "تم مسح اختيارات الترجمة المحفوظة",
-           "jump_time": "اذهب إلى الدقيقة...", "jump_q": "اذهب إلى الدقيقة (رقم)",
+           "player_slow": "الجهاز لا يبدأ تشغيل هذا الملف (25 ثانية). افحص القرص الصلب والملف أو جرّب فيلماً آخر.", "jump_time": "اذهب إلى الدقيقة...", "jump_q": "اذهب إلى الدقيقة (رقم)",
            "episode_list": "الحلقات / قائمة التشغيل", "sleep": "مؤقت النوم",
            "sleep_off": "تم إيقاف مؤقت النوم", "sleep_set": "سيتوقف التشغيل بعد %d دقيقة",
            "sleep_end": "مؤقت النوم: إيقاف التشغيل", "min": "د",
@@ -689,7 +689,7 @@ _PRO = {
            "d_unmark": "غير مشاهد", "d_subs": "الترجمة", "d_back": "رجوع",
            "d_loading": "جارٍ تحميل التفاصيل...", "d_seasons": "مواسم", "d_no_key": "أضف مفتاح TMDB لعرض الممثلين والتصنيف"},
     "fr": {"btn_style": "Boutons de couleur", "btn_auto": "Auto", "btn_solid": "Pleins (vifs)", "btn_image": "Image verre", "btn_restart": "Redemarrez la GUI pour appliquer le style.", "o_video": "Vidéo", "o_vcodec": "Codec vidéo", "o_audio": "Audio", "o_acodec": "Codec audio", "o_subs": "Sous-titres", "o_off": "Désactivé", "splash": "Écran d'accueil", "sub_auto": "Sous-titres (%s) récupérés automatiquement", "sett_general": "Général", "sett_display": "Affichage et langue", "sett_subs": "Sous-titres", "sett_tmdb": "Affiches et TMDB", "sett_security": "Sécurité et sauvegarde", "sett_tools": "Outils et aide", "sett_back": "<< Retour aux sections", "sett_sub_prefs": "Effacer les choix de sous-titres mémorisés", "sett_sub_reset_ok": "Choix de sous-titres effacés",
-           "jump_time": "Aller à la minute...", "jump_q": "Aller à la minute (nombre)",
+           "player_slow": "Le récepteur ne démarre pas ce fichier (25 s). Vérifiez le disque dur et le fichier, ou essayez un autre film.", "jump_time": "Aller à la minute...", "jump_q": "Aller à la minute (nombre)",
            "episode_list": "Épisodes / liste", "sleep": "Minuteur de veille",
            "sleep_off": "Minuteur désactivé", "sleep_set": "Arrêt de la lecture dans %d min",
            "sleep_end": "Minuteur : arrêt de la lecture", "min": "min",
@@ -2645,6 +2645,9 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         ref = eServiceReference(4097, 0, path)
         ref.setName(title)
         self.session.nav.playService(ref)
+        self.mhOpenAt = time.time()
+        self.mhWarned = False
+        logError_text("player: opening %s" % os.path.basename(path))
         self["title"].setText(cut(title, 24))
         self.fillInfo(path)
         self.beginSeek(startPos)
@@ -2789,8 +2792,24 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         if length > 0:
             setLength(self.mhPath, length)
 
+    def watchStart(self, pl):
+        """Tell the log (and the viewer) whether the receiver started the film in time."""
+        t0 = getattr(self, "mhOpenAt", 0)
+        if not t0:
+            return
+        took = time.time() - t0
+        if pl:
+            self.mhOpenAt = 0
+            logError_text("player: started after %.1fs (%s)" % (took, os.path.basename(self.mhPath or "")))
+        elif took > 25 and not getattr(self, "mhWarned", False):
+            self.mhWarned = True
+            logError_text("player: NO picture after %.0fs - the receiver or the file, not the plugin (%s)"
+                          % (took, os.path.basename(self.mhPath or "")))
+            self.showMsg(tr("player_slow"))
+
     def savePos(self):
         pl = self.getPosLoose()
+        self.watchStart(pl)
         if self.mhSeeking:
             # the jump may already have worked without being confirmed yet
             if not (pl and getattr(self, "mhSent", 0) and pl[0] >= self.mhStart - 30):
