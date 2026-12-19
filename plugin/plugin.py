@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.8"
+VERSION = "10.9"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -648,7 +648,7 @@ def themed(xml, theme=None):
 
 _PRO = {
     "en": {"btn_style": "Colour buttons", "btn_auto": "Auto", "btn_solid": "Solid (vivid)", "btn_image": "Glass image", "btn_restart": "Restart the GUI to apply the new button style.", "o_video": "Video", "o_vcodec": "Video codec", "o_audio": "Audio", "o_acodec": "Audio codec", "o_subs": "Subtitles", "o_off": "Off", "splash": "Intro screen", "sub_auto": "Subtitles (%s) fetched automatically", "sett_general": "General", "sett_display": "Display and language", "sett_subs": "Subtitles", "sett_tmdb": "Posters and TMDB", "sett_security": "Security and backup", "sett_tools": "Tools and help", "sett_back": "<< Back to sections", "sett_sub_prefs": "Reset remembered subtitle choices", "sett_sub_reset_ok": "Remembered subtitle choices cleared",
-           "player_slow": "The receiver is not starting this file (25 s). Check the hard disk and the file, or try another film.", "jump_time": "Jump to minute...", "jump_q": "Go to minute (number)",
+           "osd_clock": "Player clock", "osd_blur": "Blurred info panel", "pause_bd": "Picture when paused", "player_slow": "The receiver is not starting this file (25 s). Check the hard disk and the file, or try another film.", "jump_time": "Jump to minute...", "jump_q": "Go to minute (number)",
            "episode_list": "Episodes / playlist", "sleep": "Sleep timer",
            "sleep_off": "Sleep timer off", "sleep_set": "Playback will stop in %d min",
            "sleep_end": "Sleep timer: stopping playback", "min": "min",
@@ -675,7 +675,7 @@ _PRO = {
            "d_unmark": "Mark unseen", "d_subs": "Subtitles", "d_back": "Back",
            "d_loading": "Loading details...", "d_seasons": "seasons", "d_no_key": "Add a TMDB key to see cast and genres"},
     "ar": {"btn_style": "الأزرار الملونة", "btn_auto": "تلقائي", "btn_solid": "مصمتة (ناصعة)", "btn_image": "صورة زجاجية", "btn_restart": "أعد تشغيل الواجهة لتطبيق شكل الأزرار الجديد.", "o_video": "الفيديو", "o_vcodec": "ترميز الفيديو", "o_audio": "الصوت", "o_acodec": "ترميز الصوت", "o_subs": "الترجمة", "o_off": "معطّلة", "splash": "شاشة البداية", "sub_auto": "تم جلب الترجمة (%s) تلقائياً", "sett_general": "عام", "sett_display": "العرض واللغة", "sett_subs": "الترجمة", "sett_tmdb": "الملصقات و TMDB", "sett_security": "الأمان والنسخ الاحتياطي", "sett_tools": "أدوات ومساعدة", "sett_back": "<< العودة إلى الأقسام", "sett_sub_prefs": "مسح اختيارات الترجمة المحفوظة", "sett_sub_reset_ok": "تم مسح اختيارات الترجمة المحفوظة",
-           "player_slow": "الجهاز لا يبدأ تشغيل هذا الملف (25 ثانية). افحص القرص الصلب والملف أو جرّب فيلماً آخر.", "jump_time": "اذهب إلى الدقيقة...", "jump_q": "اذهب إلى الدقيقة (رقم)",
+           "osd_clock": "ساعة المشغّل", "osd_blur": "لوحة المعلومات بخلفية ضبابية", "pause_bd": "صورة عند الإيقاف", "player_slow": "الجهاز لا يبدأ تشغيل هذا الملف (25 ثانية). افحص القرص الصلب والملف أو جرّب فيلماً آخر.", "jump_time": "اذهب إلى الدقيقة...", "jump_q": "اذهب إلى الدقيقة (رقم)",
            "episode_list": "الحلقات / قائمة التشغيل", "sleep": "مؤقت النوم",
            "sleep_off": "تم إيقاف مؤقت النوم", "sleep_set": "سيتوقف التشغيل بعد %d دقيقة",
            "sleep_end": "مؤقت النوم: إيقاف التشغيل", "min": "د",
@@ -702,7 +702,7 @@ _PRO = {
            "d_unmark": "غير مشاهد", "d_subs": "الترجمة", "d_back": "رجوع",
            "d_loading": "جارٍ تحميل التفاصيل...", "d_seasons": "مواسم", "d_no_key": "أضف مفتاح TMDB لعرض الممثلين والتصنيف"},
     "fr": {"btn_style": "Boutons de couleur", "btn_auto": "Auto", "btn_solid": "Pleins (vifs)", "btn_image": "Image verre", "btn_restart": "Redemarrez la GUI pour appliquer le style.", "o_video": "Vidéo", "o_vcodec": "Codec vidéo", "o_audio": "Audio", "o_acodec": "Codec audio", "o_subs": "Sous-titres", "o_off": "Désactivé", "splash": "Écran d'accueil", "sub_auto": "Sous-titres (%s) récupérés automatiquement", "sett_general": "Général", "sett_display": "Affichage et langue", "sett_subs": "Sous-titres", "sett_tmdb": "Affiches et TMDB", "sett_security": "Sécurité et sauvegarde", "sett_tools": "Outils et aide", "sett_back": "<< Retour aux sections", "sett_sub_prefs": "Effacer les choix de sous-titres mémorisés", "sett_sub_reset_ok": "Choix de sous-titres effacés",
-           "player_slow": "Le récepteur ne démarre pas ce fichier (25 s). Vérifiez le disque dur et le fichier, ou essayez un autre film.", "jump_time": "Aller à la minute...", "jump_q": "Aller à la minute (nombre)",
+           "osd_clock": "Horloge du lecteur", "osd_blur": "Panneau info flouté", "pause_bd": "Image en pause", "player_slow": "Le récepteur ne démarre pas ce fichier (25 s). Vérifiez le disque dur et le fichier, ou essayez un autre film.", "jump_time": "Aller à la minute...", "jump_q": "Aller à la minute (nombre)",
            "episode_list": "Épisodes / liste", "sleep": "Minuteur de veille",
            "sleep_off": "Minuteur désactivé", "sleep_set": "Arrêt de la lecture dans %d min",
            "sleep_end": "Minuteur : arrêt de la lecture", "min": "min",
@@ -811,6 +811,7 @@ DEFAULT_CFG = {
     "auto_posters": "1", "theme": "midnight",
     "sub_size": "34", "sub_color": "ffffff", "sub_bottom": "700",
     "sub_font": "Regular", "meta_lang": "ar", "pin": "", "splash": "1", "btn_style": "auto", "auto_update": "1",
+    "osd_clock": "24", "osd_blur": "1", "pause_backdrop": "0",
 }
 TEXT_FIELDS = ("tmdb_key", "subdl_key", "os_key", "os_user", "os_pass",
                "sub_langs", "sub_size", "sub_color", "sub_bottom", "sub_font")
@@ -2433,6 +2434,8 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         <widget name="st_5" pixmap="@DIR@/ic_sub.png" position="1026,610" size="22,22" alphatest="blend" scale="1" zPosition="3" />
         <widget name="s_5" position="1054,606" size="172,30" font="Regular;13" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#0c1630" transparent="1" zPosition="3" />
         <widget name="jump" position="340,300" size="600,90" font="Regular;40" halign="center" valign="center" foregroundColor="#ffd75e" backgroundColor="#0c1630" zPosition="10" />
+        <widget name="clock" position="1150,446" size="110,28" font="Regular;20" halign="center" valign="center" foregroundColor="#ffffff" backgroundColor="#0c1630" zPosition="5" />
+        <widget name="pbd" position="0,0" size="1280,720" zPosition="-5" scale="1" />
         <widget name="state" position="0,0" size="1,1" font="Regular;10" foregroundColor="#0c1630" backgroundColor="#0c1630" transparent="1" zPosition="0" />
         <widget name="ovv" position="0,0" size="1,1" font="Regular;10" foregroundColor="#0c1630" backgroundColor="#0c1630" transparent="1" zPosition="0" />
         <widget name="c_rate" position="0,0" size="1,1" font="Regular;10" foregroundColor="#0c1630" backgroundColor="#0c1630" transparent="1" zPosition="0" />
@@ -2466,7 +2469,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
                    "track", "fill", "ic_rew", "ic_pause", "ic_play", "ic_fwd",
                    "fr_c", "fr_p", "info", "bp_red", "bp_green", "bp_yellow",
                    "bp_blue", "b_red", "b_green", "b_yellow", "b_blue",
-                   "bg_red", "bg_green", "bg_yellow", "bg_blue")
+                   "bg_red", "bg_green", "bg_yellow", "bg_blue", "clock")
     BAR_W = 262
 
     def __init__(self, session, playlist, index, startPos=0):
@@ -2497,7 +2500,13 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
                                    or n.startswith(("bp_", "bg_", "ic_", "fr_", "cb_", "bd_", "bx_", "st_")))) else Label("")
         self["subtext"] = Label("")
         self["jump"] = Label("")
+        self["clock"] = Label("")
+        self["pbd"] = Pixmap()
         self.jumpBuf = None
+        self.curPoster = None
+        self.panelFor = None
+        self.bdPaused = None
+        self.clockMode = str(loadCfg().get("osd_clock", "24"))
         self.subCues, self.subFile, self.subLast, self.subIdx = [], None, "", 0
         self.subPreview = False
         self.subDelay = 0.0
@@ -2550,7 +2559,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
 
         self.onFirstExecBegin.append(self.begin)
         self.onClose.append(self.cleanup)
-        self.onLayoutFinish.append(lambda: self["jump"].hide())
+        self.onLayoutFinish.append(lambda: (self["jump"].hide(), self["pbd"].hide()))
 
     # --- raw remote keys: play / pause / stop / ffwd / rew / next / prev.
     # Bound at the lowest level because the image's own seek keymap context
@@ -2702,6 +2711,70 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
             self["poster"].instance.setPixmapFromFile(poster)
         except Exception:
             pass
+        self.curPoster = poster if poster != PLACEHOLDER else None
+        self.bdPaused = None
+        try:
+            self["pbd"].hide()
+        except Exception:
+            pass
+        self.applyPanel(self.curPoster)
+
+    def applyPanel(self, poster):
+        """Info panel: plain, or tinted with the blurred picture of the film."""
+        default = os.path.join(PLUGIN_DIR, "osd6_panel.png")
+        want = poster if (poster and str(loadCfg().get("osd_blur", "1")) == "1") else None
+        self.panelFor = want
+        try:
+            if not want:
+                self["osdbg"].instance.setPixmapFromFile(default)
+                return
+            dest = osdPanelPath(cacheDir(), want)
+            if os.path.isfile(dest):
+                self["osdbg"].instance.setPixmapFromFile(dest)
+                return
+            d = threads.deferToThread(blurPanel, want, dest)
+            d.addCallback(lambda r: self.panelDone(want, r))
+            d.addErrback(lambda f: None)
+        except Exception:
+            logError()
+
+    def panelDone(self, want, dest):
+        try:
+            if dest and want == getattr(self, "panelFor", None) and not self.closing:
+                self["osdbg"].instance.setPixmapFromFile(dest)
+        except Exception:
+            pass
+
+    def syncBackdrop(self, paused):
+        """Optional full-screen picture of the film while it is paused."""
+        if paused == getattr(self, "bdPaused", None):
+            return
+        self.bdPaused = paused
+        try:
+            if not paused or not getattr(self, "curPoster", None) or str(loadCfg().get("pause_backdrop", "0")) != "1":
+                self["pbd"].hide()
+                return
+            poster = self.curPoster
+            dest = osdPanelPath(cacheDir(), poster, "_full.jpg")
+            if os.path.isfile(dest):
+                self["pbd"].instance.setPixmapFromFile(dest)
+                self["pbd"].show()
+                return
+
+            def done(r):
+                if r and getattr(self, "bdPaused", False) and poster == getattr(self, "curPoster", None) and not self.closing:
+                    self["pbd"].instance.setPixmapFromFile(r)
+                    self["pbd"].show()
+            d = threads.deferToThread(blurFull, poster, dest)
+            d.addCallback(done)
+            d.addErrback(lambda f: None)
+        except Exception:
+            logError()
+
+    def clockText(self):
+        if getattr(self, "clockMode", "24") == "12":
+            return time.strftime("%I:%M %p").lstrip("0")
+        return time.strftime("%H:%M")
 
     def refreshMeta(self):
         parts = [getattr(self, "runText", "") if x is None else x
@@ -2988,6 +3061,9 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         self["info"].setText(self.videoInfo())
         self.updateBadges()
         paused = self.isPaused()
+        self.syncBackdrop(paused)
+        if getattr(self, "clockMode", "24") in ("24", "12"):
+            self["clock"].setText(self.clockText())
         if paused:
             self["state"].setText(tr("paused"))
         else:
@@ -3048,6 +3124,9 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
             self[n].show()
         if not getattr(self, "hasRate", False):
             self["imdb"].hide()
+        self.clockMode = str(loadCfg().get("osd_clock", "24"))
+        if self.clockMode not in ("24", "12"):
+            self["clock"].hide()
         self.osdVisible = True
         self.applyFocus()
         self.applySubStyle()
@@ -3970,6 +4049,51 @@ def localCover(path):
             if os.path.isfile(f):
                 return f
     return None
+
+
+def osdPanelPath(cdir, poster, suffix=".png"):
+    import hashlib
+    d = os.path.join(cdir, "osdpanels")
+    os.makedirs(d, exist_ok=True)
+    return os.path.join(d, hashlib.sha1(poster.encode("utf-8")).hexdigest() + suffix)
+
+
+def _coverBlur(poster, w, h, radius):
+    """Poster cropped to w x h and blurred (done small, then scaled up: fast on a receiver)."""
+    from PIL import Image, ImageFilter
+    im = Image.open(poster).convert("RGB")
+    sw, sh = w // 4, h // 4
+    r = max(float(sw) / im.size[0], float(sh) / im.size[1])
+    im = im.resize((int(im.size[0] * r) + 1, int(im.size[1] * r) + 1))
+    l, t = (im.size[0] - sw) // 2, (im.size[1] - sh) // 3
+    im = im.crop((l, t, l + sw, t + sh)).filter(ImageFilter.GaussianBlur(radius))
+    return im.resize((w, h), Image.BICUBIC)
+
+
+def blurPanel(poster, dest):
+    """The info panel with the film's own picture, blurred, tinted into it."""
+    from PIL import Image
+    panel = Image.open(os.path.join(PLUGIN_DIR, "osd6_panel.png")).convert("RGBA")
+    w, h = panel.size
+    bg = _coverBlur(poster, w, h, 5)
+    out = Image.blend(panel.convert("RGB"), bg, 0.55)
+    out = Image.blend(out, Image.new("RGB", (w, h), (12, 22, 48)), 0.35).convert("RGBA")
+    out.putalpha(panel.getchannel("A"))
+    out.save(dest, "PNG")
+    return dest
+
+
+def blurFull(poster, dest):
+    """Full-screen backdrop for the paused film: blurred, darkened, sharp poster on the left."""
+    from PIL import Image
+    bg = _coverBlur(poster, 1280, 720, 6)
+    bg = Image.blend(bg, Image.new("RGB", (1280, 720), (0, 0, 0)), 0.55)
+    pic = Image.open(poster).convert("RGB")
+    ph = 470
+    pw = max(1, int(pic.size[0] * float(ph) / pic.size[1]))
+    bg.paste(pic.resize((pw, ph)), (150, 125))
+    bg.save(dest, "JPEG", quality=85)
+    return dest
 
 
 def coverCachePath(cdir, key):
@@ -6350,7 +6474,13 @@ class CineBoxScreen(Screen):
                      ("%s:  %s" % (tr("splash"), tr("on") if str(c.get("splash", "1")) == "1"
                                    else tr("off")), "splash"),
                      ("%s:  %s" % (tr("btn_style"), tr("btn_" + str(c.get("btn_style", "auto")))),
-                      "btn_style")]
+                      "btn_style"),
+                     ("%s:  %s" % (tr("osd_clock"), {"24": "24 h", "12": "12 h"}.get(
+                         str(c.get("osd_clock", "24")), tr("off"))), "osd_clock"),
+                     ("%s:  %s" % (tr("osd_blur"), tr("on") if str(c.get("osd_blur", "1")) == "1"
+                                   else tr("off")), "osd_blur"),
+                     ("%s:  %s" % (tr("pause_bd"), tr("on") if str(c.get("pause_backdrop", "0")) == "1"
+                                   else tr("off")), "pause_backdrop")]
         elif section == "subs":
             for key in ("sub_langs", "subdl_key", "os_key", "os_user", "os_pass"):
                 items.append(("%s:  %s" % (tr(key), self.shownValue(key)), key))
@@ -6427,6 +6557,16 @@ class CineBoxScreen(Screen):
             nxt = order[(order.index(cur) + 1) % 3] if cur in order else "auto"
             self.cfg = updateCfg(btn_style=nxt)
             self.session.open(MessageBox, tr("btn_restart"), MessageBox.TYPE_INFO, timeout=4)
+            self.settingsMenu()
+        elif key == "osd_clock":
+            order = ("24", "12", "0")
+            cur = str(loadCfg().get("osd_clock", "24"))
+            self.cfg = updateCfg(osd_clock=order[(order.index(cur) + 1) % 3] if cur in order else "24")
+            self.settingsMenu()
+        elif key in ("osd_blur", "pause_backdrop"):
+            dflt = "1" if key == "osd_blur" else "0"
+            cur = str(loadCfg().get(key, dflt)) == "1"
+            self.cfg = updateCfg(**{key: "0" if cur else "1"})
             self.settingsMenu()
         elif key == "auto_update":
             cur = str(loadCfg().get("auto_update", "1")) == "1"
