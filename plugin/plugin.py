@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.11"
+VERSION = "10.12"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -3530,8 +3530,9 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
             return
         try:
             mins = int(buf)
-            service = self.session.nav.getCurrentService()
-            service.seek().seekTo(int(mins * 60 * 90000))
+            logError_text("jump: asked for minute %d" % mins)
+            # same confirmed, repeated seek as the resume (a single seekTo is often ignored)
+            self.beginSeek(mins * 60)
             self.showOSD()
         except Exception:
             logError()

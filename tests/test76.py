@@ -21,12 +21,16 @@ class Nav:
     def getCurrentService(s): return Svc()
 class Ses: nav=Nav()
 q.session=Ses(); q.showOSD=lambda: None; q.jumpBuf=None
+class T:
+    def start(s,*a): pass
+    def stop(s): pass
+q.seekTimer=T(); q.mhTries=0; q.mhSent=0; q.mhSeeking=False; q.mhStart=0
 P.jumpToTime(q); assert q._d["jump"].sh
 for n in (1,5): P.jumpDigit(q,n)
 assert "15_" in q._d["jump"].t
 P.jumpErase(q); P.jumpDigit(q,2); assert q.jumpBuf=="12"
-P.jumpOk(q); assert sought==[12*60*90000] and q._d["jump"].sh is False
-P.jumpToTime(q); P.jumpDigit(q,3); P.jumpCancel(q); assert len(sought)==1 and q.jumpBuf is None
+P.jumpOk(q); assert sought==[] and q.mhStart==720 and q.mhSeeking and q._d["jump"].sh is False
+P.jumpToTime(q); P.jumpDigit(q,3); P.jumpCancel(q); assert sought==[] and q.jumpBuf is None
 print("PASS minute entry inside the player: digits shown, OK seeks, cancel closes")
 # OK / EXIT / LEFT / RED are routed to the minute entry while it is open, and only then
 calls=[]

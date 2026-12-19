@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.12
+- "Go to minute": the jump now uses the same confirmed, repeated seek as the resume (one seekTo was ignored by the player), and is written to the log ("jump: asked for minute N" / "resume: jumped to ...").
+
 ## 10.11
 - "Go to minute": small one-line box ("Minute: 15_"). While it is open, OK jumps, EXIT closes only the box (it no longer leaves the film), LEFT/RED erase. The keys are handled by the player's own key map instead of a second map that Enigma2 did not activate.
 
