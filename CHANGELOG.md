@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.7
+- Fixed: the "Go to minute" pad did not appear (its refresh method was named show(), which replaced the screen's own show() and kept the window hidden).
+
 ## 10.6
 - Player start is now timed in the log ("started after N s"). If no picture appears within 25 s a message says the receiver or the file is not responding, so a stall can be told apart from a plugin problem.
 

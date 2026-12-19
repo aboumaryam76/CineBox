@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.6"
+VERSION = "10.7"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -5218,19 +5218,19 @@ class MinuteInput(Screen):
                      "left": self.erase, "red": self.erase})
         self["actions"] = ActionMap(["OkCancelActions", "NumberActions", "DirectionActions", "ColorActions"],
                                     keys, -2)
-        self.show()
+        self.refreshVal()
 
-    def show(self):
+    def refreshVal(self):
         self["val"].setText((self.digits or "") + "_")
 
     def press(self, n):
         if len(self.digits) < 4:
             self.digits += str(n)
-        self.show()
+        self.refreshVal()
 
     def erase(self):
         self.digits = self.digits[:-1]
-        self.show()
+        self.refreshVal()
 
     def accept(self):
         self.close(self.digits if self.digits else None)
