@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.9"
+VERSION = "10.10"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -2559,7 +2559,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
 
         self.onFirstExecBegin.append(self.begin)
         self.onClose.append(self.cleanup)
-        self.onLayoutFinish.append(lambda: (self["jump"].hide(), self["pbd"].hide()))
+        self.onLayoutFinish.append(self.hideExtras)
 
     # --- raw remote keys: play / pause / stop / ffwd / rew / next / prev.
     # Bound at the lowest level because the image's own seek keymap context
@@ -3465,6 +3465,14 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
                 self.playerMenu()
         self.session.openWithCallback(picked, ChoiceBox, title=tr("player_menu"),
                                       list=items)
+
+    def hideExtras(self):
+        """Runs once the skin is built: hide the minute entry and the pause picture."""
+        for n in ("jump", "pbd"):
+            try:
+                self[n].hide()
+            except Exception:
+                pass
 
     def jumpToTime(self):
         """Type the minute on the remote; it is shown inside the player itself."""

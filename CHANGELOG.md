@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.10
+- Fixed a crash when opening the player (10.8 and 10.9): a hook that Enigma2 runs as text was given as a function. A test now guards against it.
+
 ## 10.9
 - Player info bar, closer to E2iPlayer: the panel is tinted with a blurred picture of the film (Settings > Display > "Blurred info panel"), a clock sits above the panel (24 h / 12 h / off), and an optional full-screen picture of the film appears while paused ("Picture when paused", off by default). Nothing is downloaded; it is made from the poster already cached.
 
