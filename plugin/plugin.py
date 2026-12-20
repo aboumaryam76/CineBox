@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.12"
+VERSION = "10.13"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -2540,6 +2540,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         self["numActions"] = ActionMap(
             ["NumberActions"], {str(n): (lambda n=n: self.jumpDigit(n)) for n in range(10)}, -1)
 
+        self.jumpTimer = Tmr(self.jumpOk)
         self.seekTimer = Tmr(self.trySeek)
         self.saveTimer = Tmr(self.savePos)
         self.updTimer = Tmr(self.updateOSD)
@@ -2578,6 +2579,13 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
             return 0
 
     def doKey(self, a):
+        if getattr(self, "jumpBuf", None) is not None:   # typing a minute
+            if a in ("play", "playpause", "pause"):
+                logError_text("jump: PLAY received")
+                self.jumpOk()
+            elif a == "stop":
+                self.jumpCancel()
+            return
         playing = getattr(self, "SEEK_STATE_PLAY", None)
         try:
             normal = self.seekstate == playing
@@ -3102,6 +3110,7 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
 
     def okKey(self):
         if self.jumpBuf is not None:
+            logError_text("jump: OK received")
             self.jumpOk()
         else:
             self.okPressed()
@@ -3504,19 +3513,33 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         self["jump"].setText("%s:  %s_" % (tr("jump_short"), self.jumpBuf or ""))
         self["jump"].show()
 
+    def jumpArm(self):
+        """Apply the typed minute 3 s after the last key (OK is optional)."""
+        try:
+            self.jumpTimer.start(3000, True)
+        except Exception:
+            pass
+
     def jumpDigit(self, n):
         if self.jumpBuf is None:
             return
         if len(self.jumpBuf) < 4:
             self.jumpBuf += str(n)
+        logError_text("jump: key %s, typed '%s'" % (n, self.jumpBuf))
         self.jumpShow()
+        self.jumpArm()
 
     def jumpErase(self):
         if self.jumpBuf is not None:
             self.jumpBuf = self.jumpBuf[:-1]
             self.jumpShow()
+            self.jumpArm()
 
     def jumpClose(self):
+        try:
+            self.jumpTimer.stop()
+        except Exception:
+            pass
         self.jumpBuf = None
         self["jump"].hide()
 
@@ -3524,6 +3547,8 @@ class MHPlayer(Screen, InfoBarBase, InfoBarSeek, InfoBarAudioSelection,
         self.jumpClose()
 
     def jumpOk(self):
+        if self.jumpBuf is None:
+            return
         buf = self.jumpBuf or ""
         self.jumpClose()
         if not buf:

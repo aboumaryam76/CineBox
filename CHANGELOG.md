@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.13
+- "Go to minute": the typed minute is applied automatically 3 seconds after the last digit, PLAY also confirms and STOP cancels (these keys always reach the player), and every key received is written to the log.
+
 ## 10.12
 - "Go to minute": the jump now uses the same confirmed, repeated seek as the resume (one seekTo was ignored by the player), and is written to the log ("jump: asked for minute N" / "resume: jumped to ...").
 

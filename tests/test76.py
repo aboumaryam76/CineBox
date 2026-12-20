@@ -42,3 +42,16 @@ assert calls==["ok","exit","audio","focus"], calls
 calls[:]=[]; P.jumpToTime(q); P.jumpDigit(q,7)
 P.leftKey(q); assert q.jumpBuf==""; P.cancelKey(q); assert q.jumpBuf is None and calls==[]   # EXIT only closes the entry
 print("PASS keys go to the minute entry while it is open (EXIT does not leave the film)")
+# PLAY confirms, STOP cancels while typing; the minute is also applied by the 3 s timer (no OK needed)
+started=[]
+class Tm:
+    def start(s,ms,single=False): started.append((ms,single))
+    def stop(s): started.append("stop")
+q.jumpTimer=Tm(); q.mhSeeking=False
+P.jumpToTime(q); P.jumpDigit(q,2); P.jumpDigit(q,2)
+assert started[-1]==(3000,True) and q.jumpBuf=="22"
+P.doKey(q,"play"); assert q.jumpBuf is None and q.mhStart==1320 and q.mhSeeking
+P.jumpToTime(q); P.jumpDigit(q,5); P.doKey(q,"stop"); assert q.jumpBuf is None and q.mhStart==1320
+P.jumpToTime(q); P.jumpDigit(q,9); P.jumpOk(q); P.jumpOk(q)       # the timer firing after OK is harmless
+assert q.mhStart==540
+print("PASS PLAY confirms, STOP cancels, 3 s timer applies the minute")
