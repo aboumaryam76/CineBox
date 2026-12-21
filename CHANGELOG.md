@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.14
+- Diagnostics for other images (OpenPLi): the log now says whether the intro picture decodes and the screen scale, and how long the first page of posters takes to appear.
+
 ## 10.13
 - "Go to minute": the typed minute is applied automatically 3 seconds after the last digit, PLAY also confirms and STOP cancels (these keys always reach the player), and every key received is written to the log.
 

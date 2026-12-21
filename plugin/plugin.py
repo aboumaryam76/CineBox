@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.13"
+VERSION = "10.14"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -5494,6 +5494,7 @@ class CineBoxScreen(Screen):
     skin = buildMainSkin()
 
     def __init__(self, session):
+        self.tOpen = time.time()
         self.cfg = loadCfg()
         setLang(self.cfg.get("lang", "en"))
         setTheme(self.cfg.get("theme", "midnight"))
@@ -5913,6 +5914,10 @@ class CineBoxScreen(Screen):
         return idx // PER_PAGE
 
     def drawPage(self):
+        if not getattr(self, "firstDraw", False):
+            self.firstDraw = True
+            logError_text("library: first page drawn %.1fs after opening (%d items)"
+                          % (time.time() - getattr(self, "tOpen", time.time()), len(getattr(self, "view", []) or [])))
         page = self.pageOf(self.idx)
         total = max(1, (len(self.view) + PER_PAGE - 1) // PER_PAGE)
         self["page"].setText("MENU: %s     %d / %d" % (tr("settings"),
@@ -6816,8 +6821,22 @@ class SplashScreen(Screen):
 
     def begin(self):
         logError_text("splash: shown (v%s)" % VERSION)
+        self.picCheck()
         self.t0 = time.time()
         self.timer.start(120, False)
+
+    def picCheck(self):
+        """Write to the log whether this image can decode the splash picture."""
+        f = os.path.join(PLUGIN_DIR, "splash_%s.jpg" % themeName())
+        try:
+            from enigma import ePicLoad
+            pl = ePicLoad()
+            pl.setPara([1280, 720, 1, 1, 0, 1, "#000000"])
+            r = pl.startDecode(f, 0, 0, False)
+            logError_text("splash: picture %s exists=%s decode=%s scale=%.2f theme=%s"
+                          % (os.path.basename(f), os.path.isfile(f), r, scaleFactor(), themeName()))
+        except Exception as e:
+            logError_text("splash: picture check failed: %s" % e)
 
     def skip(self):
         if time.time() - self.t0 > 0.9:
