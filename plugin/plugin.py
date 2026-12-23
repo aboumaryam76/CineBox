@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.14"
+VERSION = "10.15"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -4442,14 +4442,18 @@ def ytSearchDlp(query, n=12):
 
 def ytSearch(query, n=15):
     errs = []
-    backends = [ytSearchWeb, ytSearchApi, ytSearchMirror]
+    # yt-dlp is updated whenever YouTube changes, so it goes right after the quick web page
+    backends = [ytSearchWeb]
     if ytCmd():
         backends.append(ytSearchDlp)
+    backends += [ytSearchApi, ytSearchMirror]
     for fn in backends:
         try:
             r = fn(query, n)
             if r:
+                logError_text("youtube search: %d results via %s" % (len(r), fn.__name__[8:]))
                 return r
+            errs.append("%s: empty" % fn.__name__[8:])
         except Exception as e:
             errs.append("%s: %s" % (fn.__name__[8:], str(e)[:60]))
     logError_text("youtube search failed: " + " | ".join(errs))
@@ -5339,11 +5343,30 @@ class MusicScreen(Screen):
         self["status"].setText(tr("searching"))
         d = threads.deferToThread(ytSearch, text.strip())
         d.addCallback(self.ytResults)
-        d.addErrback(lambda f: self.info(tr("yt_fail") % f.getErrorMessage()[:150]))
+        d.addErrback(lambda f: self.ytSearchFailed(f, text.strip()))
+
+    def ytSearchFailed(self, f, text):
+        """The quick methods failed. Without yt-dlp (new receiver / image) offer to install it
+        and search again - it is the method that keeps working when YouTube changes."""
+        msg = f.getErrorMessage()[:150]
+        if ytCmd():
+            self.info(tr("yt_fail") % msg)
+            return
+
+        def asked(yes):
+            if not yes:
+                self.info(tr("yt_fail") % msg)
+                return
+            self["status"].setText(tr("yt_installing"))
+            d = threads.deferToThread(ytInstall)
+            d.addCallback(lambda v: self.ytQuery(text))
+            d.addErrback(lambda e: self.info(tr("yt_fail") % e.getErrorMessage()[:150]))
+        self.session.openWithCallback(asked, MessageBox, tr("yt_missing"), MessageBox.TYPE_YESNO)
 
     def ytResults(self, res):
         self["status"].setText("")
         if not res:
+            logError_text("youtube search: empty result list")
             self.info(tr("no_results"))
             return
         items = [("%s  -  %s  [%s]" % (r["title"][:70], r["channel"][:24],

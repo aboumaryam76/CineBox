@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.15
+- YouTube search: yt-dlp (kept up to date by its authors) is tried right after the quick web page, and when every method fails and yt-dlp is not installed (a new receiver or image) CineBox offers to install it and searches again. The log records which method found the results.
+
 ## 10.14
 - Diagnostics for other images (OpenPLi): the log now says whether the intro picture decodes and the screen scale, and how long the first page of posters takes to appear.
 
