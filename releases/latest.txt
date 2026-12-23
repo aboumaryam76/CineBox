@@ -1,2 +1,2 @@
-enigma2-plugin-extensions-cinebox_10.15_all.ipk
-ac8a243158f7501e62784a797f23b546c0aee44c2bd3bbafaa5fade695798cb3
+enigma2-plugin-extensions-cinebox_10.16_all.ipk
+29aa93a6396d51fc82329f34963f12a952180fc48d2fa524132d707b67a42c94

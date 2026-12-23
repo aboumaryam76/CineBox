@@ -82,7 +82,7 @@ try:
 except Exception:
     AVSwitch = None
 
-VERSION = "10.15"
+VERSION = "10.16"
 PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(PLUGIN_DIR, "logo.png")
 PLACEHOLDER = os.path.join(PLUGIN_DIR, "noposter.png")
@@ -6883,6 +6883,13 @@ class SplashScreen(Screen):
 
 def main(session, **kwargs):
     migrateLegacy()
+    try:                                   # the intro must use the chosen theme and language too
+        _cfg = loadCfg()
+        setLang(_cfg.get("lang", "en"))
+        setTheme(_cfg.get("theme", "midnight"))
+    except Exception:
+        logError()
+
     def done(result=None):
         if result == "reload":
             session.openWithCallback(done, CineBoxScreen)

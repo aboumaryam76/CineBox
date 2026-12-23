@@ -1,5 +1,8 @@
 # Changelog
 
+## 10.16
+- The intro screen now uses the chosen theme (it always showed the Midnight one).
+
 ## 10.15
 - YouTube search: yt-dlp (kept up to date by its authors) is tried right after the quick web page, and when every method fails and yt-dlp is not installed (a new receiver or image) CineBox offers to install it and searches again. The log records which method found the results.
 
